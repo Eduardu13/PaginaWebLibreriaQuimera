@@ -6,11 +6,11 @@
 
 .LibreriaIMG {
     background-image: url('Libros2.jpg');
-    min-height: 460px;
     height: 80vh;
-    background-size: auto 100%;
+    min-height: 480px;
+    background-size: auto 80vh;
     background-repeat: repeat-x;
-    background-position: center center;
+    background-position: 0 0;
     animation: moverFondo 100s linear infinite;
     position: relative;
     overflow: hidden;
@@ -31,12 +31,15 @@
     );
     width: 100%;
     position: absolute;
-    inset: 0;
-    padding: 240px 24px 24px 24px;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 250px 24px 20px 24px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
     z-index: 2;
@@ -45,7 +48,8 @@
 .TituloBanner {
     color: #1A3636;
     font-size: 2.5rem;
-    margin: 0 0 20px 0;
+    margin: 0 0 25px 0;
+    max-width: 100%;
     text-shadow: none;
 }
 
@@ -96,7 +100,7 @@
     padding: 60px 20px;
     text-align: center;
     font-family: sans-serif;
-    margin-top: 0;
+    margin-top: 120px;
 }
 
 .quienes-somos .icono-camion-envio {
@@ -182,6 +186,7 @@
     max-width: 1080px;
     width: 100% !important;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .VentanaCarrusel .ContenedorTarjetas {
@@ -207,11 +212,11 @@
     }
 }
 
-/* En celular: 2 fichas por fila como en Ofertas */
+/* En celular: banner limpio y 2 fichas por fila sin recortarse */
 @media (max-width: 768px) {
     .LibreriaIMG {
-        min-height: 340px;
-        height: 55vh;
+        min-height: 330px;
+        height: 52vh;
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center center;
@@ -219,13 +224,15 @@
     }
 
     .EncuentraLibro {
-        padding: 130px 16px 16px 16px;
-        background: rgba(252, 252, 252, 0.78);
+        padding: 135px 12px 14px 12px;
+        background: rgba(252, 252, 252, 0.72);
     }
 
     .TituloBanner {
-        font-size: 1.75rem;
-        margin-bottom: 12px;
+        font-size: 1.45rem;
+        line-height: 1.25;
+        margin-bottom: 10px;
+        word-break: break-word;
     }
 
     .quienes-somos {
@@ -233,12 +240,12 @@
         align-items: center;
         gap: 24px;
         padding: 36px 16px;
+        margin-top: 0;
     }
 
     .VentanaCarrusel {
         overflow-x: hidden !important;
-        padding: 0 10px !important;
-        box-sizing: border-box !important;
+        padding: 0 8px !important;
     }
 
     .VentanaCarrusel .ContenedorTarjetas {
@@ -249,7 +256,6 @@
         gap: 10px !important;
         width: 100% !important;
         padding: 8px 0 !important;
-        box-sizing: border-box !important;
     }
 
     .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {

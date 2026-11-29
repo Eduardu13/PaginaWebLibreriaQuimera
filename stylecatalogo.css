@@ -1,11 +1,10 @@
-.ColorBarraDeActividades{
+.ColorBarraDeActividades {
     background-color: #9DAA75/* #7B8253*/;
 }
 
-.ColorCuerpo{
+.ColorCuerpo {
     background-color: #9DAA75/* #7B8253*/;
 }
-
 
 ul {
     list-style-type: none;
@@ -19,49 +18,46 @@ a {
     display: grid;
     grid-template-columns: 1fr 4fr;
     background-color: #9DAA75;
-    
 }
 
 aside {
-    
     padding: 1rem;
     padding-right: 0;
     color: #e4edd0;
-  
     top: 0;
     height: 95vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    
 }
 
-.logo{
+.logo {
     font-weight: 400;
     font-size: 1.3rem;
 }
 
-/* Pocision del menu */
-.menu{
+/* Posición del menú */
+.menu {
     display: flex;
     flex-direction: column;
     padding-right: 0;
     gap: 1.5rem;
 }
 
-.boton-menu{
+.boton-menu {
     background-color: transparent;
     border: 0;
     color: white;
-    font-size: 1rem;
+    font-size: 0.85rem;
     align-items: center;
     font-weight: 600;
     padding: 1rem;
-    font-size: .85rem;
     width: 100%;
+    text-align: left;
+    cursor: pointer;
 }
 
-.boton-menu.active{
+.boton-menu.active {
     background-color: #e4edd0;
     color: black;
     border-top-left-radius: 1rem;
@@ -69,8 +65,8 @@ aside {
     position: relative;
 }
 
-/* Para poner contenedores, basicamente esto hacer el borde redondedeado que tiene el cuadro de todos los titulos que esta pegado al main */
-.boton-menu.active::before{
+/* Borde redondeado superior pegado al main */
+.boton-menu.active::before {
     content: '';
     position: absolute;
     width: 1rem;
@@ -82,8 +78,8 @@ aside {
     box-shadow: 0 1rem 0 #e4edd0;
 }
 
-/* Lo mismo pero con el borde de abajo */
-.boton-menu.active::after{
+/* Borde redondeado inferior pegado al main */
+.boton-menu.active::after {
     content: '';
     position: absolute;
     width: 1rem;
@@ -95,56 +91,56 @@ aside {
     box-shadow: 0 -1rem 0 #e4edd0;
 }
 
-/* Para que se separe el boton de carrito */
-.boton-carrito{
+/* Separación del botón de carrito */
+.boton-carrito {
     display: inline-block;
     margin-top: 2rem;
 }
 
-.numerito{
-    background-color: #b9d3e1 ;
+.numerito {
+    background-color: #b9d3e1;
     color: white;
     padding: .15rem .25rem;
     border-radius: .25rem;
 }
 
-.boton-carrito.active .numerito{
-    background-color: white ;
+.boton-carrito.active .numerito {
+    background-color: white;
     color: #e4edd0;
 }
 
 /* Derechos de autor */
-.text-footer{
+.text-footer {
     color: #1f3845;
     font-size: .85rem;
 }
 
-main{
+main {
     background-color: #e4edd0;
     margin: 1rem;
     border-radius: .5rem;
     margin-left: 0;
     padding: 3rem;
+    min-width: 0;
 }
 
-.titulo-principal{
+.titulo-principal {
     color: black;
 }
 
-.contenedor-productos{
+.contenedor-productos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /*Aquii es para poner el numero de fichas que quieres en una sola fila*/
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
 }
 
-.producto-img{
+.producto-img {
     max-width: 100%;
     border-radius: 1rem;
-    /* box-shadow: 1px 0px 15px 2px rgba(.05, 0.5, 0.5, 0.5); */
-     box-shadow: 0px -4px 10px -2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0px -4px 10px -2px rgba(0, 0, 0, 0.5);
 }
 
-.producto-detalles{
+.producto-detalles {
     background-color: #e4edd0;
     color: black;
     padding: .5rem;
@@ -154,102 +150,99 @@ main{
     flex-direction: column;
     gap: .25rem;
     border-radius: 0px 0px 15px 15px;
-
     box-shadow: 1px 0px 15px 2px rgba(.05, 0.5, 0.5, 0.5);
-
 }
 
-.producto-titulo{
+.producto-titulo {
     font-size: 1rem;
 }
 
-
-
-/* Carrito  */
-
-.contenedor-carrito{
+/* Carrito */
+.contenedor-carrito {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
 }
 
-.carrito-vacio, .carrito-comprado{
+.carrito-vacio, .carrito-comprado {
     color: black;
 }
 
-.carrito-productos{
+.carrito-productos {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-.carrito-producto{
+.carrito-producto {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color:#8da9b683 ;
+    background-color: #8da9b683;
     color: rgb(0, 0, 0);
     padding: .5rem;
     padding-right: 1.5rem;
     border-radius: 1rem;
+    gap: 1rem;
 }
 
-.carrito-producto-img{
+.carrito-producto-img {
     width: 4rem;
     border-radius: 1rem;
+    flex-shrink: 0;
 }
 
-.carrito-producto small{
+.carrito-producto small {
     font-size: 0.75rem;
 }
 
-.carrito-producto-eliminar{
+.carrito-producto-eliminar {
     border: 0;
     background-color: transparent;
     color: rgba(255, 0, 0, 0.69);
+    cursor: pointer;
 }
 
-.carrito-acciones{
+.carrito-acciones {
     display: flex;
     justify-content: space-between;
 }
 
-.carrito-acciones-vaciar{
+.carrito-acciones-vaciar {
     border: 0;
     background-color: #274f6183;
     padding: 1rem;
     border-radius: 1rem;
     color: white;
     text-transform: uppercase;
+    cursor: pointer;
 }
 
-.carrito-acciones-derecha{
+.carrito-acciones-derecha {
     display: flex;
-
 }
 
-.carrito-acciones-total{
+.carrito-acciones-total {
     display: flex;
     background-color: #274f6183;
     padding: 1rem;
     color: white;
     text-transform: uppercase;
-    border-top-left-radius: 1rem ;
-    border-bottom-left-radius: 1rem ;
+    border-top-left-radius: 1rem;
+    border-bottom-left-radius: 1rem;
     gap: 1rem;
-
 }
 
-.carrito-acciones-comprar{
+.carrito-acciones-comprar {
     border: 0;
     background-color: white;
     padding: 1rem;
     color: #1f3845;
     text-transform: uppercase;
-    border-top-right-radius: 1rem ;
-    border-bottom-right-radius: 1rem ;
+    border-top-right-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    cursor: pointer;
 }
-
 
 .carrito-acciones-vacia,
 #btnVerCompras {
@@ -273,28 +266,18 @@ main{
     align-items: center;
 }
 
-/* Asegura que la columna del título alinee sus elementos a la izquierda */
-.carrito-producto-titulo {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start; /* Esto alinea la palabra "Título" y el nombre del libro a la izquierda */
-    flex-grow: 1; /* Hace que ocupe el espacio disponible y empuje a las demás columnas */
-    margin-left: 1rem; /* Separa un poco el título de la imagen del libro */
-}
-
-.carrito-producto > div {
-    flex: 1; /* Hace que todas las secciones compartan el espacio de manera equilibrada */
-}
-
-/* Opcional: aseguramos que el título mantenga su alineación a la izquierda */
 .carrito-producto-titulo {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    flex-grow: 1;
     margin-left: 0;
 }
 
-/* Contenedor que alinea el botón -, el número y el botón + en fila */
+.carrito-producto > div {
+    flex: 1;
+}
+
 .carrito-producto-contador {
     display: flex;
     align-items: center;
@@ -302,7 +285,6 @@ main{
     margin-top: 4px;
 }
 
-/* Estilo para los botones de restar y sumar */
 .carrito-sustraer,
 .carrito-agregar {
     border: none;
@@ -310,7 +292,7 @@ main{
     color: white;
     width: 1.5rem;
     height: 1.5rem;
-    border-radius: 50%; /* Los hace circulares */
+    border-radius: 50%;
     font-weight: bold;
     cursor: pointer;
     display: flex;
@@ -324,12 +306,7 @@ main{
     background-color: #1f3845;
 }
 
-/* Opcional: si quieres que el título tenga un poco de espacio con respecto a la cantidad */
-.carrito-producto {
-    gap: 1rem;
-}
-
-.disable{
+.disable {
     display: none;
 }
 
@@ -338,7 +315,7 @@ main{
    ======================================================= */
 .ContenedorPerfil {
     width: 90%;
-    max-width: 500px; /* Un poco más angosto para que se vea elegante */
+    max-width: 500px;
     margin: 50px auto;
     text-align: center;
 }
@@ -350,15 +327,14 @@ main{
 
 .IconoPerfil {
     font-size: 5rem;
-    color: #D4AF37; /* Tu color dorado */
+    color: #D4AF37;
     margin-bottom: 10px;
 }
 
-/* Las tarjetas contenedoras */
 .TarjetaPerfil {
     background-color: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 12px; /* Bordes suaves */
+    border-radius: 12px;
     padding: 30px;
     margin-bottom: 25px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -382,7 +358,6 @@ main{
     gap: 10px;
 }
 
-/* Estilo exclusivo para la zona de peligro */
 .TarjetaPerfil.Peligro {
     border: 1px solid #ffcccc;
     background-color: #fffafb;
@@ -399,14 +374,13 @@ main{
     margin-bottom: 20px;
 }
 
-/* Cajas de texto (Inputs) */
 .GrupoInput input {
     width: 100%;
     padding: 12px 20px;
     margin-bottom: 20px;
     border: 1px solid #ccc;
-    border-radius: 25px; /* Súper redondeados */
-    font-family: "Marcellus", serif; /* Forzamos tu tipografía */
+    border-radius: 25px;
+    font-family: "Marcellus", serif;
     font-size: 1rem;
     box-sizing: border-box;
     outline: none;
@@ -424,8 +398,8 @@ main{
 .BotonPerfil {
     width: 100%;
     padding: 12px;
-    border-radius: 25px; /* Botones en forma de píldora */
-    font-family: "Marcellus", serif; /* Tipografía corregida */
+    border-radius: 25px;
+    font-family: "Marcellus", serif;
     font-weight: bold;
     font-size: 1rem;
     cursor: pointer;
@@ -433,7 +407,6 @@ main{
     border: none;
 }
 
-/* Botón Verde (Actualizar) */
 .BotonPerfil.Primario {
     background-color: #1A3636;
     color: white;
@@ -443,7 +416,6 @@ main{
     background-color: #D4AF37;
 }
 
-/* Botón Rojo (Eliminar - Estilo fantasma) */
 .BotonPerfil.Secundario {
     background-color: transparent;
     color: #c9302c;
@@ -455,7 +427,6 @@ main{
     color: white;
 }
 
-/* Botón de Cerrar Sesión (Sutil abajo) */
 .BotonCerrarSesion {
     background-color: transparent;
     color: #666;
@@ -473,4 +444,92 @@ main{
 
 .BotonCerrarSesion:hover {
     color: #1A3636;
+}
+
+/* =======================================================
+   RESPONSIVE MÓVIL (<= 768px)
+   ======================================================= */
+@media (max-width: 768px) {
+    .wrapper {
+        grid-template-columns: 92px minmax(0, 1fr);
+    }
+
+    aside {
+        padding: 0.75rem 0 0.75rem 0.4rem;
+        height: auto;
+        min-height: 80vh;
+        gap: 1.5rem;
+    }
+
+    .menu {
+        gap: 0.5rem;
+    }
+
+    .boton-menu {
+        padding: 0.65rem 0.35rem;
+        font-size: 0.72rem;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
+    .boton-carrito {
+        margin-top: 1rem;
+    }
+
+    .text-footer {
+        font-size: 0.7rem;
+        padding-right: 0.3rem;
+    }
+
+    main {
+        margin: 0.65rem 0.65rem 0.65rem 0;
+        padding: 1rem 0.65rem;
+        min-width: 0;
+    }
+
+    .titulo-principal {
+        font-size: 1.35rem;
+        margin-top: 0;
+    }
+
+    .contenedor-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .producto-img {
+        height: 145px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .producto-detalles {
+        margin-top: -1.2rem;
+        padding: 0.45rem;
+    }
+
+    .producto-titulo {
+        font-size: 0.85rem;
+        line-height: 1.2;
+    }
+
+    /* Carrito: desplazamiento horizontal para ver todo sin recortes */
+    .carrito-productos {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+    }
+
+    .carrito-producto {
+        min-width: 460px;
+    }
+
+    .carrito-acciones {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .carrito-acciones-derecha {
+        flex-wrap: wrap;
+    }
 }
