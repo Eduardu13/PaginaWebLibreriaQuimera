@@ -3147,7 +3147,6 @@
 
 
 // ]
-
 let LibrosArray = [];
 let OfertasMap = new Map();
 const API_URL = "https://apilibreriaquimera.onrender.com";
@@ -3157,6 +3156,55 @@ let botonesCategorias = document.querySelectorAll(".boton-categoria");
 const tituloPrincipal = document.querySelector("#titulo-principal");
 let botonesAgregar = document.querySelectorAll(".producto-agregar");
 const numerito = document.querySelector("#numerito");
+
+// Arreglo inicial para mostrar el catálogo al instante mientras responde la API.
+// Completa aquí con el resto de los objetos de tu arreglo anterior.
+const LibrosBase = [
+    {
+        id: "ibroClasico-01",
+        titulo: "Don Quijote de la Mancha",
+        imagen: "./img/libro1.png",
+        autor: "Miguel de Cervantes",
+        categoria: {
+            nombre: "Libros Clasicos",
+            id: "clasicos"
+        },
+        precio: 349
+    },
+    {
+        id: "libroClasico-02",
+        titulo: "Orgullo y Prejuicio",
+        imagen: "./img/libro2.jpg",
+        autor: "Jane Austen",
+        categoria: {
+            nombre: "Libros Clasicos",
+            id: "clasicos"
+        },
+        precio: 253
+    },
+    {
+        id: "libroClasico-03",
+        titulo: "El Principito",
+        imagen: "./img/libro3.jpg",
+        autor: "Antoine de Saint-Exupéry",
+        categoria: {
+            nombre: "Libros Clasicos",
+            id: "clasicos"
+        },
+        precio: 148
+    },
+    {
+        id: "libroClasico-04",
+        titulo: "1984",
+        imagen: "./img/libro4.jpg",
+        autor: "George Orwell",
+        categoria: {
+            nombre: "Libros Clasicos",
+            id: "clasicos"
+        },
+        precio: 290
+    }
+];
 
 function normalizarIdCategoria(texto) {
     return (texto || "")
@@ -3302,39 +3350,76 @@ async function cargarCategoriasMenu() {
     asignarEventosCategorias();
 }
 
-asignarEventosCategorias();
+function precargarPortadasLocales(lista) {
+    lista.forEach(libro => {
+        if (libro.imagen && libro.imagen.startsWith("./img/")) {
+            const img = new Image();
+            img.src = libro.imagen;
+        }
+    });
+}
 
+function mapearLibrosConOfertas(datosApi) {
+    return datosApi.map(libro => {
+        const infoOferta = calcularInfoOferta(libro.precio, OfertasMap.get(String(libro.id)));
+
+        return {
+            id: libro.id,
+            titulo: libro.titulo,
+            precio: infoOferta.precioFinal,
+            precioOriginal: Number(libro.precio || 0),
+            precioViejo: infoOferta.precioViejo,
+            esOferta: infoOferta.esOferta,
+            descuentoPct: infoOferta.descuentoPct,
+            stock: libro.stock,
+            imagen: libro.imagen,
+            autor: libro.autor,
+            categoria: {
+                nombre: libro.categoria,
+                id: normalizarIdCategoria(libro.categoria)
+            }
+        };
+    });
+}
+
+function renderizarEstadoCatalogo() {
+    if (document.querySelector("#contenedor-productos")) {
+        cargarLibros(LibrosArray);
+    } else {
+        actualizarBotonesAgregar();
+    }
+    sincronizarTarjetasEstaticas();
+}
+
+// 1. Renderizado inmediato con datos locales y precarga de portadas
+LibrosArray = LibrosBase.map(libro => ({
+    ...libro,
+    precioOriginal: Number(libro.precio || 0),
+    precioViejo: null,
+    esOferta: false,
+    descuentoPct: 0,
+    categoria: {
+        nombre: libro.categoria?.nombre || "",
+        id: normalizarIdCategoria(libro.categoria?.id || libro.categoria?.nombre || "")
+    }
+}));
+
+asignarEventosCategorias();
+precargarPortadasLocales(LibrosArray);
+renderizarEstadoCatalogo();
+
+// 2. Sincronización en segundo plano con API y ofertas activas
 Promise.all([
     fetch(`${API_URL}/obtener-productos`).then(respuesta => respuesta.json()),
     cargarMapaOfertas()
 ])
     .then(async ([datos]) => {
-        LibrosArray = datos.map(libro => {
-            const infoOferta = calcularInfoOferta(libro.precio, OfertasMap.get(String(libro.id)));
+        if (!Array.isArray(datos) || datos.length === 0) return;
 
-            return {
-                id: libro.id,
-                titulo: libro.titulo,
-                precio: infoOferta.precioFinal,
-                precioOriginal: Number(libro.precio || 0),
-                precioViejo: infoOferta.precioViejo,
-                esOferta: infoOferta.esOferta,
-                descuentoPct: infoOferta.descuentoPct,
-                stock: libro.stock,
-                imagen: libro.imagen,
-                autor: libro.autor,
-                categoria: {
-                    nombre: libro.categoria,
-                    id: normalizarIdCategoria(libro.categoria)
-                }
-            };
-        });
-
+        LibrosArray = mapearLibrosConOfertas(datos);
+        precargarPortadasLocales(LibrosArray);
         await cargarCategoriasMenu();
-
-        if (document.querySelector("#contenedor-productos")) cargarLibros(LibrosArray);
-        else actualizarBotonesAgregar();
-        sincronizarTarjetasEstaticas();
+        renderizarEstadoCatalogo();
     })
     .catch(error => console.error("Error en C#:", error));
 
@@ -3404,11 +3489,11 @@ if (LibrosEnCarritoLS) {
 
 function agregarAlCarrito(e) {
     const idBoton = e.currentTarget.id;
-    const libroAgregado = LibrosArray.find(producto => producto.id === idBoton);
+    const libroAgregado = LibrosArray.find(producto => String(producto.id) === String(idBoton));
     if (!libroAgregado) return;
 
-    if (LibrosEnCarrito.some(producto => producto.id === idBoton)) {
-        const index = LibrosEnCarrito.findIndex(producto => producto.id === idBoton);
+    if (LibrosEnCarrito.some(producto => String(producto.id) === String(idBoton))) {
+        const index = LibrosEnCarrito.findIndex(producto => String(producto.id) === String(idBoton));
         LibrosEnCarrito[index].cantidad++;
         LibrosEnCarrito[index].precio = libroAgregado.precio;
     } else {
@@ -3438,7 +3523,7 @@ function sincronizarTarjetasEstaticas() {
 
         if (botonAgregar) {
             const idDelLibro = botonAgregar.id;
-            const libro = LibrosArray.find(producto => producto.id === idDelLibro);
+            const libro = LibrosArray.find(producto => String(producto.id) === String(idDelLibro));
 
             if (libro) {
                 const titulo = tarjeta.querySelector('.titulo-libro');
