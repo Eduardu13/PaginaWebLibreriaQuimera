@@ -285,6 +285,8 @@
     .DrawerMenuQuimera {
         display: flex !important;
         flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
@@ -309,6 +311,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex: none !important;
         padding: 14px 16px;
         background-color: #9DAA75;
         color: #ffffff;
@@ -327,20 +330,43 @@
         cursor: pointer;
     }
 
+    /* Lista pegada arriba justo debajo de Librería Quimera */
     .DrawerListaQuimera {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        flex: none !important;
+        height: auto !important;
         list-style: none;
-        margin: 0;
-        padding: 8px 0;
+        margin: 0 !important;
+        padding: 4px 0 16px 0 !important;
+    }
+
+    .DrawerListaQuimera > li {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
     .DrawerListaQuimera li a,
     .DrawerBtnAcordeonQuimera {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        width: 100%;
-        padding: 12px 14px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10px 16px !important;
+        margin: 0 !important;
+        line-height: 1.25 !important;
         text-align: left;
         text-decoration: none;
         color: #1A3636 !important;
@@ -353,15 +379,30 @@
         box-sizing: border-box;
     }
 
+    .DrawerBtnAcordeonQuimera {
+        justify-content: space-between !important;
+    }
+
+    .DrawerListaQuimera li a i,
+    .DrawerListaQuimera li a span {
+        display: inline-flex !important;
+        align-items: center !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex: none !important;
+    }
+
     .DrawerListaQuimera li a:hover,
     .DrawerBtnAcordeonQuimera:hover {
         background-color: #e4edd0 !important;
     }
 
     .DrawerSeparadorQuimera {
-        height: 1px;
+        height: 1px !important;
+        min-height: 1px !important;
         background-color: #dcdad4;
-        margin: 6px 12px;
+        margin: 6px 14px !important;
     }
 
     /* Submenú de categorías desplegable */
@@ -369,7 +410,7 @@
         display: none;
         list-style: none;
         margin: 0;
-        padding: 6px 8px 8px 12px !important;
+        padding: 4px 8px 8px 12px !important;
         background-color: #e4edd0 !important;
     }
 
@@ -378,7 +419,7 @@
     }
 
     .DrawerSublistaQuimera li a {
-        padding: 9px 10px !important;
+        padding: 8px 12px !important;
         font-size: 0.9rem !important;
         border-radius: 4px;
     }
