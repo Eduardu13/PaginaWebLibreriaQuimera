@@ -1,24 +1,23 @@
-body{
+body {
     background-color: white !important;
 }
 
-.ColorBarraDeActividades{
+.ColorBarraDeActividades {
     background-color: #9DAA75/* #7B8253*/;
 }
 
-.TituloRecomendado{
-   margin-left: auto;   
-    margin-right: auto;  
-    width: 70%;          
+.TituloRecomendado {
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
     max-width: 1000px;
     margin-top: 100px;
     margin-bottom: 275px;
-    text-align: left;  
+    text-align: left;
     background-color: white;
-
 }
 
-.TituloRecomendadoColor{
+.TituloRecomendadoColor {
     width: 100%;
     padding: 30px 0;
     background-color: #9DAA75/* #7B8253*/;
@@ -26,7 +25,6 @@ body{
 
 table {
     margin-top: 70px;
-
 }
 
 table p {
@@ -34,11 +32,11 @@ table p {
 }
 
 /* Los cuadritos de texto estándar */
- td input[type="text"], textarea {
+td input[type="text"], textarea {
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
 
 form input[type="submit"] {
@@ -51,4 +49,22 @@ form input[type="submit"] {
     border-radius: 15px;
 }
 
+@media (max-width: 768px) {
+    .TituloRecomendado {
+        width: 92%;
+        margin-top: 24px;
+        margin-bottom: 40px;
+        padding: 16px;
+        box-sizing: border-box;
+    }
 
+    table, table tbody, table tr, table td {
+        display: block;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    table {
+        margin-top: 20px;
+    }
+}

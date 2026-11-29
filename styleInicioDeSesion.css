@@ -2,22 +2,20 @@ body, header, nav, form, h1 {
     box-sizing: border-box;
 }
 
-.CuerpoDelInicioDeSesion{
-    min-height: 90vh; 
+.CuerpoDelInicioDeSesion {
+    min-height: 90vh;
     display: flex;
-    flex-direction: column; 
-    align-items: center; 
-    background:  #9DAA75;
+    flex-direction: column;
+    align-items: center;
+    background: #9DAA75;
     font-family: "Marcellus", serif;
     padding-top: 20px;
-
     background-image: url('fondoLibro.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-   position: relative;
+    position: relative;
 }
-
 
 .Contenido {
     width: 420px;
@@ -62,8 +60,7 @@ h2 {
     margin-bottom: 30px;
 }
 
-
-.ingresar, .crear-cuenta{
+.ingresar, .crear-cuenta {
     width: 100%;
     padding: 16px;
     border: none;
@@ -86,7 +83,6 @@ p {
     font-size: 14px;
 }
 
-
 .Formato input {
     width: 100%;
     padding: 16px 20px;
@@ -95,7 +91,7 @@ p {
     outline: none;
     border-radius: 50px;
     font-size: 15px;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
 
 .Formato p span {
@@ -104,3 +100,21 @@ p {
     font-weight: 600;
 }
 
+@media (max-width: 768px) {
+    .Contenido {
+        width: 92%;
+        max-width: 420px;
+        height: auto;
+        min-height: 500px;
+        margin-top: 20px;
+    }
+
+    .Registro {
+        width: 200%;
+    }
+
+    .Formato {
+        width: 50%;
+        padding: 30px 20px;
+    }
+}
