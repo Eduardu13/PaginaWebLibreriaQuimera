@@ -5,80 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesion - Librería Quimera</title>
 
-     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styleInicioDeSesion.css">
-    
     <link rel="stylesheet" href="stylecatalogo.css">
-
     <link rel="stylesheet" href="menu-movil-quimera.css">
-
-
-    <!-- Css global -->
     <link rel="stylesheet" href="global.css">
-
-    <!-- Y CON ESTO SE PUEDO "VER" LOS ICONOS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- ---------------------------- -->
-     
     <link rel="stylesheet" href="stylecontacto.css">
-    
 </head>
 <body>
 
-   <div class="ColorBarraDeActividades">
+    <div class="ColorBarraDeActividades">
         <div class="BarraDeActividadesMargen">
-               <div class="FilaSuperior">
-                    <div class="LogoYTitulo">
-                        <img src="LechuzaLogo.png" class="logo">
-                        <a>    
-                            <h3 style="color: white"> Libreria <br> Quimera</h3>
-                        </a>
-                    </div>
-
-                    <div class="BuscadorHeader">
-                        <form>
-                            <input type="search" name="q" placeholder="Título, Autor o ISBN">
-                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </form>
-                    </div>
-
-                    <div class="AccionesUsuario">
-                        <a href="usuario.html" class="BotonUsuario">
-                            <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
-                        </a>
-
-                        <a href="carrito.html" class="BotonCarro">
-                            <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito </span> <span id="numerito" class="numerito"> 0 </strong> </span>
-                        </a>
-                    </div>
+            <div class="FilaSuperior">
+                <div class="LogoYTitulo">
+                    <img src="LechuzaLogo.png" class="logo" alt="Logo Librería Quimera">
+                    <a href="index.html">
+                        <h3 style="color: white"> Libreria <br> Quimera</h3>
+                    </a>
                 </div>
 
-                <div class="FilaInferior">
-                    <nav class="BarraDeActividades">
-                        <a href="index.html">Inicio</a>
-                        <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
-                        <a href="catalogo.html">Catalogo</a>
-                        <a href="novedades.html">Novedades</a>
-                        <a href="contacto.html">Contacto</a>
-                    </nav>
+                <div class="BuscadorHeader">
+                    <form>
+                        <input type="search" name="q" placeholder="Título, Autor o ISBN">
+                        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
                 </div>
+
+                <div class="AccionesUsuario">
+                    <a href="usuario.html" class="BotonUsuario">
+                        <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
+                    </a>
+
+                    <a href="carrito.html" class="BotonCarro">
+                        <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito </span> <span id="numerito" class="numerito"> 0 </span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="FilaInferior">
+                <nav class="BarraDeActividades">
+                    <a href="index.html">Inicio</a>
+                    <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
+                    <a href="catalogo.html">Catalogo</a>
+                    <a href="novedades.html">Novedades</a>
+                    <a href="contacto.html">Contacto</a>
+                </nav>
+            </div>
         </div>
-    </div>  
-<div class="CuerpoDelInicioDeSesion">
+    </div>
+
+    <div class="CuerpoDelInicioDeSesion">
         <div class="Contenido">
             <div class="Registro" id="Registro">
 
                 <div class="Formato InicioDeSesion">
                     <h2>Iniciar sesion</h2>
-                    
-                    <input type="email" id="loginCorreo" placeholder="Correo">
-                    <input type="password" id="loginPassword" placeholder="Contraseña">
-                    
-                    <button class="ingresar" id="btnIngresar" style="color: #fff;">Ingresar</button>
-                    
+
+                    <input type="email" id="loginCorreo" placeholder="Correo" autocomplete="email">
+                    <input type="password" id="loginPassword" placeholder="Contraseña" autocomplete="current-password">
+
+                    <button type="button" class="ingresar" id="btnIngresar" style="color: #fff;">Ingresar</button>
+
                     <p>¿Aun no tienes cuenta?
                         <span id="Registrate">Registrate</span>
                     </p>
@@ -86,15 +77,15 @@
 
                 <div class="Formato NuevaCuenta">
                     <h2>Registrate</h2>
-                    
-                    <input type="text" id="regNombre" placeholder="Primer Nombre">
-                    <input type="text" id="regApellido" placeholder="Primer Apellido">
-                    <input type="email" id="regCorreo" placeholder="Correo">
-                    <input type="password" id="regPassword" placeholder="Contraseña">
-                    <input type="tel" id="regTelefono" maxlength="10" placeholder="Numero Telefonico">
-                    
-                    <button class="crear-cuenta" id="btnCrearCuenta" style="color: #fff;">Crear cuenta</button>
-                    
+
+                    <input type="text" id="regNombre" placeholder="Primer Nombre" autocomplete="given-name">
+                    <input type="text" id="regApellido" placeholder="Primer Apellido" autocomplete="family-name">
+                    <input type="email" id="regCorreo" placeholder="Correo" autocomplete="email">
+                    <input type="password" id="regPassword" placeholder="Contraseña" autocomplete="new-password">
+                    <input type="tel" id="regTelefono" maxlength="10" placeholder="Numero Telefonico" autocomplete="tel">
+
+                    <button type="button" class="crear-cuenta" id="btnCrearCuenta" style="color: #fff;">Crear cuenta</button>
+
                     <p>¿Todo listo?
                         <span id="RegistroNuevo">Iniciar sesion</span>
                     </p>
@@ -104,12 +95,10 @@
         </div>
     </div>
 
-       <script src="scriptIniciarSesion.js"></script>
-       <script src="scriptCatalogo.js"></script>
-        <script src="scriptBarRebelde.js"></script>
-        <script src="scriptBuscador.js"></script>
-
-        <script src="menu-movil-quimera.js"></script>
-    
+    <script src="scriptIniciarSesion.js"></script>
+    <script src="scriptCatalogo.js"></script>
+    <script src="scriptBarRebelde.js"></script>
+    <script src="scriptBuscador.js"></script>
+    <script src="menu-movil-quimera.js"></script>
 </body>
 </html>

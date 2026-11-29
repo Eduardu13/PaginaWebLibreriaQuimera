@@ -1,15 +1,19 @@
 // =========================================================
 // 1. ANIMACIONES DE DESLIZAMIENTO (Compatible con PC y móvil)
 // =========================================================
-if (document.getElementById('Registrate')) {
-    document.getElementById('Registrate').onclick = () => {
-        document.getElementById('Registro').style.transform = "translateX(-50%)";
+const btnIrRegistro = document.getElementById('Registrate');
+const btnIrLogin = document.getElementById('RegistroNuevo');
+const contenedorRegistro = document.getElementById('Registro');
+
+if (btnIrRegistro && contenedorRegistro) {
+    btnIrRegistro.onclick = () => {
+        contenedorRegistro.style.transform = "translateX(-50%)";
     };
 }
 
-if (document.getElementById('RegistroNuevo')) {
-    document.getElementById('RegistroNuevo').onclick = () => {
-        document.getElementById('Registro').style.transform = "translateX(0)";
+if (btnIrLogin && contenedorRegistro) {
+    btnIrLogin.onclick = () => {
+        contenedorRegistro.style.transform = "translateX(0)";
     };
 }
 
@@ -34,6 +38,10 @@ if (btnCrearCuenta) {
             return;
         }
 
+        btnCrearCuenta.disabled = true;
+        const textoOriginal = btnCrearCuenta.textContent;
+        btnCrearCuenta.textContent = "Creando...";
+
         try {
             const respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/registro', {
                 method: 'POST',
@@ -51,13 +59,18 @@ if (btnCrearCuenta) {
 
             if (respuesta.ok) {
                 alert(resultado.mensaje || "¡Cuenta creada con éxito!");
-                document.getElementById('Registro').style.transform = "translateX(0)";
+                if (contenedorRegistro) {
+                    contenedorRegistro.style.transform = "translateX(0)";
+                }
             } else {
                 alert(resultado.mensaje || "No se pudo completar el registro. Verifica tus datos.");
             }
         } catch (error) {
             console.error(error);
             alert("No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.");
+        } finally {
+            btnCrearCuenta.disabled = false;
+            btnCrearCuenta.textContent = textoOriginal;
         }
     };
 }
@@ -68,9 +81,25 @@ if (btnCrearCuenta) {
 const CORREO_ADMIN = "admin@quimera.com";
 const btnIngresar = document.getElementById('btnIngresar');
 
+function redirigirSegunRol(correo) {
+    const destino = (correo || "").toLowerCase() === CORREO_ADMIN.toLowerCase()
+        ? "admin.html"
+        : "index.html";
+    window.location.replace(destino);
+}
+
+// Si ya existe una sesión guardada al abrir usuario.html, redirige directo
+try {
+    const sesionGuardada = JSON.parse(localStorage.getItem('usuarioQuimera') || 'null');
+    if (sesionGuardada && (sesionGuardada.correo || sesionGuardada.id || sesionGuardada.id_usuario)) {
+        redirigirSegunRol(sesionGuardada.correo);
+    }
+} catch {}
+
 if (btnIngresar) {
     btnIngresar.onclick = async (event) => {
         event.preventDefault();
+        if (btnIngresar.disabled) return;
 
         const datos = {
             Correo: document.getElementById('loginCorreo').value.trim(),
@@ -81,6 +110,10 @@ if (btnIngresar) {
             alert("Por favor escribe tu correo y contraseña.");
             return;
         }
+
+        btnIngresar.disabled = true;
+        const textoOriginal = btnIngresar.textContent;
+        btnIngresar.textContent = "Ingresando...";
 
         try {
             const respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/login', {
@@ -98,31 +131,31 @@ if (btnIngresar) {
             }
 
             if (respuesta.ok) {
-                const idUsuario = resultado.id ?? resultado.id_usuario;
-                const correoIngresado = datos.Correo;
+                const idUsuario = resultado.id ?? resultado.id_usuario ?? null;
+                const correoIngresado = resultado.correo || datos.Correo;
 
                 localStorage.setItem('usuarioQuimera', JSON.stringify({
                     id: idUsuario,
                     id_usuario: idUsuario,
-                    nombre: resultado.nombre,
+                    nombre: resultado.nombre || "",
                     correo: correoIngresado
                 }));
 
-                if (correoIngresado.toLowerCase() === CORREO_ADMIN.toLowerCase()) {
-                    alert("¡Bienvenido al Modo Administrador!");
-                    window.location.href = "admin.html";
-                } else {
-                    alert("¡Bienvenido a Librería Quimera!");
-                    window.location.href = "index.html";
-                }
+                redirigirSegunRol(correoIngresado);
             } else if (respuesta.status === 401 || respuesta.status === 400 || respuesta.status === 404) {
                 alert(resultado.mensaje || "Correo o contraseña incorrectos.");
+                btnIngresar.disabled = false;
+                btnIngresar.textContent = textoOriginal;
             } else {
                 alert(resultado.mensaje || "Ocurrió un error al iniciar sesión.");
+                btnIngresar.disabled = false;
+                btnIngresar.textContent = textoOriginal;
             }
         } catch (error) {
             console.error(error);
             alert("No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.");
+            btnIngresar.disabled = false;
+            btnIngresar.textContent = textoOriginal;
         }
     };
 }
