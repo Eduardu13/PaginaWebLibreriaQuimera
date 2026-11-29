@@ -3147,6 +3147,7 @@
 
 
 // ]
+
 let LibrosArray = [];
 let OfertasMap = new Map();
 const API_URL = "https://apilibreriaquimera.onrender.com";
@@ -3161,7 +3162,7 @@ const numerito = document.querySelector("#numerito");
 // Completa aquí con el resto de los objetos de tu arreglo anterior.
 const LibrosBase = [
     {
-        id: "ibroClasico-01",
+        id: "libroClasico-01",
         titulo: "Don Quijote de la Mancha",
         imagen: "./img/libro1.png",
         autor: "Miguel de Cervantes",
@@ -3307,36 +3308,22 @@ function asignarEventosCategorias() {
     });
 }
 
-async function cargarCategoriasMenu() {
+function obtenerCategoriasDesdeArreglo(listaLibros) {
+    return [...new Set(
+        (Array.isArray(listaLibros) ? listaLibros : [])
+            .map(l => l.categoria?.nombre || l.categoria || "")
+            .map(n => String(n).trim())
+            .filter(Boolean)
+    )];
+}
+
+function pintarCategoriasEnMenu(categorias) {
     const menuUl = document.querySelector("aside nav ul.menu");
     if (!menuUl) return;
 
     menuUl.querySelectorAll("li.categoria-dinamica").forEach(li => li.remove());
 
-    let categorias = [];
-
-    try {
-        const resp = await fetch(`${API_URL}/api/admin/categorias`);
-        if (resp.ok) {
-            const data = await resp.json();
-            if (Array.isArray(data)) {
-                categorias = data
-                    .map(c => (typeof c === "string" ? c : c.nombre || c.Nombre || ""))
-                    .map(n => n.trim())
-                    .filter(Boolean);
-            }
-        }
-    } catch (err) {
-        console.warn("No se pudieron cargar categorías desde la API:", err);
-    }
-
-    if (categorias.length === 0 && LibrosArray.length > 0) {
-        categorias = [...new Set(
-            LibrosArray.map(l => l.categoria?.nombre).filter(Boolean)
-        )];
-    }
-
-    const categoriasUnicas = [...new Set(categorias)];
+    const categoriasUnicas = [...new Set((categorias || []).map(c => String(c).trim()).filter(Boolean))];
     const liCarrito = menuUl.querySelector("li:has(.boton-carrito)") || menuUl.lastElementChild;
 
     categoriasUnicas.forEach(nombreCat => {
@@ -3348,6 +3335,37 @@ async function cargarCategoriasMenu() {
     });
 
     asignarEventosCategorias();
+}
+
+async function cargarCategoriasMenu() {
+    const menuUl = document.querySelector("aside nav ul.menu");
+    if (!menuUl) return;
+
+    // 1. Pintar de inmediato con las categorías disponibles en LibrosArray
+    const categoriasLocales = obtenerCategoriasDesdeArreglo(LibrosArray);
+    if (categoriasLocales.length > 0) {
+        pintarCategoriasEnMenu(categoriasLocales);
+    }
+
+    // 2. Consultar la API en segundo plano y actualizar si hay categorías nuevas o distintas
+    try {
+        const resp = await fetch(`${API_URL}/api/admin/categorias`);
+        if (!resp.ok) return;
+
+        const data = await resp.json();
+        if (!Array.isArray(data)) return;
+
+        const categoriasApi = data
+            .map(c => (typeof c === "string" ? c : c.nombre || c.Nombre || ""))
+            .map(n => n.trim())
+            .filter(Boolean);
+
+        if (categoriasApi.length > 0) {
+            pintarCategoriasEnMenu(categoriasApi);
+        }
+    } catch (err) {
+        console.warn("No se pudieron cargar categorías desde la API:", err);
+    }
 }
 
 function precargarPortadasLocales(lista) {
@@ -3391,7 +3409,7 @@ function renderizarEstadoCatalogo() {
     sincronizarTarjetasEstaticas();
 }
 
-// 1. Renderizado inmediato con datos locales y precarga de portadas
+// 1. Renderizado inmediato con datos locales, categorías y precarga de portadas
 LibrosArray = LibrosBase.map(libro => ({
     ...libro,
     precioOriginal: Number(libro.precio || 0),
@@ -3405,6 +3423,7 @@ LibrosArray = LibrosBase.map(libro => ({
 }));
 
 asignarEventosCategorias();
+cargarCategoriasMenu();
 precargarPortadasLocales(LibrosArray);
 renderizarEstadoCatalogo();
 
