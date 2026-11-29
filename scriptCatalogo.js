@@ -3216,7 +3216,26 @@ const LibrosBase = [
             id: "clasicos"
         },
         precio: 290
+    },
+
+
+    {
+        id: "libroRomance-01", 
+        titulo:"Besos de Canelo y Hielo", 
+        imagen: "./img/libro21.jpg", 
+        autor: "Estela Bescós",
+        categoria:{
+            nombre:  "Libros de Romance",  
+            id:"romance"
+        },
+        precio: 349, 
+
     }
+
+
+
+
+
 ];
 
 function normalizarIdCategoria(texto) {
