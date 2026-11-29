@@ -53,8 +53,9 @@ aside {
     font-weight: 600;
     padding: 1rem;
     width: 100%;
-    text-align: left;
+    text-align: center;
     cursor: pointer;
+    justify-content: center;
 }
 
 .boton-menu.active {
