@@ -207,6 +207,60 @@
     <script src="scriptBarRebelde.js"></script>
 
     <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("ModalOferta");
+        const botonCerrar = document.getElementById("CerrarModal");
+        if (!modal || !botonCerrar) return;
+
+        const imgBanner = modal.querySelector("img");
+        const linkBanner = modal.querySelector("a");
+
+        const cerrarModal = () => {
+            modal.style.display = "none";
+            sessionStorage.setItem("popupMostrado", "true");
+        };
+
+        botonCerrar.addEventListener("click", cerrarModal);
+
+        // Si ya se mostró en esta sesión, no volver a abrirlo nunca más en la sesión
+        if (sessionStorage.getItem("popupMostrado") === "true") {
+            modal.style.display = "none";
+            return;
+        }
+
+        // Mostrar al instante sin esperar a Render y marcar como mostrado en esta sesión
+        sessionStorage.setItem("popupMostrado", "true");
+        modal.style.display = "flex";
+
+        // Sincronizar imagen/enlace en segundo plano si la API responde, sin reabrir el modal
+        fetch("https://apilibreriaquimera.onrender.com/api/banner-popup")
+            .then(resp => (resp.ok ? resp.json() : null))
+            .then(data => {
+                if (!data) return;
+
+                if (!data.activo || !data.imagenUrl) {
+                    if (!imgBanner || !imgBanner.src) {
+                        modal.style.display = "none";
+                    }
+                    return;
+                }
+
+                if (imgBanner) {
+                    imgBanner.onerror = () => {
+                        modal.style.display = "none";
+                    };
+                    imgBanner.src = data.imagenUrl;
+                }
+
+                if (linkBanner && data.enlaceUrl) {
+                    linkBanner.href = data.enlaceUrl;
+                }
+            })
+            .catch(err => console.warn("Usando popup inicial sin esperar API:", err));
+    });
+    </script>
+
+    <script>
     document.addEventListener("DOMContentLoaded", async () => {
         try {
             const resp = await fetch("https://apilibreriaquimera.onrender.com/api/banners-intermedios");
@@ -250,6 +304,72 @@
     </script>
 
     <script>
+    const SeccionesInicioBase = [
+        // Recomendaciones (solo los que están en LibrosBase)
+        { seccion: "recomendaciones", idLibro: "libroAventura-03", titulo: "Las Aventuras de Tom Sawyer", autor: "Mark Twain", imagen: "./img/libro103.jpg", precio: 139 },
+        { seccion: "recomendaciones", idLibro: "libroAventura-14", titulo: "Moby Dick", autor: "Herman Melville", imagen: "./img/libro114.jpg", precio: 149 },
+        { seccion: "recomendaciones", idLibro: "libroCocina-11", titulo: "Escuela de Cocina", autor: "Jamie Oliver", imagen: "./img/libro131.jpg", precio: 343 },
+        { seccion: "recomendaciones", idLibro: "libroCuentos-08", titulo: "El Llano en Llamas", autor: "Juan Rulfo", imagen: "./img/libro148.jpg", precio: 109 },
+        { seccion: "recomendaciones", idLibro: "libroRomance-01", titulo: "Besos de Canelo y Hielo", autor: "Estela Bescós", imagen: "./img/libro21.jpg", precio: 349 },
+        { seccion: "recomendaciones", idLibro: "libroCienciaFiccion-11", titulo: "Crónicas Marcianas", autor: "Ray Bradbury", imagen: "./img/libro71.jpg", precio: 268 },
+        { seccion: "recomendaciones", idLibro: "libroAventura-02", titulo: "La Vuelta al Mundo en 80 Días", autor: "Julio Verne", imagen: "./img/libro102.jpg", precio: 109 },
+
+        // Novedades (solo los que están en LibrosBase)
+        { seccion: "novedades", idLibro: "libroRomance-04", titulo: "Llamalo Como Quieras", autor: "Alissa Derogatis", imagen: "./img/libro24.jpg", precio: 578 },
+        { seccion: "novedades", idLibro: "libroCocina-02", titulo: "1080 Recetas de Cocina", autor: "Simone Ortega", imagen: "./img/libro122.jpg", precio: 173 },
+        { seccion: "novedades", idLibro: "libroCocina-07", titulo: "El Gran Curso De Cocina", autor: "Ferrandi Paris", imagen: "./img/libro127.jpg", precio: 1441 },
+        { seccion: "novedades", idLibro: "libroAventura-17", titulo: "Peter Pan", autor: "J.M. Barrie", imagen: "./img/libro117.jpg", precio: 272 },
+        { seccion: "novedades", idLibro: "libroAventura-19", titulo: "La Quimera del Oro", autor: "Jack London", imagen: "./img/libro119.jpg", precio: 420 },
+        { seccion: "novedades", idLibro: "libroAventura-01", titulo: "La Isla del Tesoro", autor: "Robert Louis Stevenson", imagen: "./img/libro101.jpg", precio: 124 },
+        { seccion: "novedades", idLibro: "libroClasico-01", titulo: "Don Quijote de la Mancha", autor: "Miguel de Cervantes", imagen: "./img/libro1.png", precio: 349 },
+        { seccion: "novedades", idLibro: "libroCienciaFiccion-13", titulo: "Yo, Robot", autor: "Isaac Asimov", imagen: "./img/libro73.jpg", precio: 278 },
+
+        // Lo más vendido (solo los que están en LibrosBase)
+        { seccion: "mas_vendido", idLibro: "libroAventura-01", titulo: "La Isla del Tesoro", autor: "Robert Louis Stevenson", imagen: "./img/libro101.jpg", precio: 124 },
+        { seccion: "mas_vendido", idLibro: "libroFantasia-05", titulo: "Juego de tronos", autor: "George R.R. Martin", imagen: "./img/libro45.jpg", precio: 539 },
+        { seccion: "mas_vendido", idLibro: "libroClasico-03", titulo: "El Principito", autor: "Antoine de Saint-Exupéry", imagen: "./img/libro3.jpg", precio: 148 },
+        { seccion: "mas_vendido", idLibro: "libroClasico-15", titulo: "La Divina Comedia", autor: "Dante Alighieri", imagen: "./img/libro15.jpg", precio: 320 },
+        { seccion: "mas_vendido", idLibro: "libroCienciaFiccion-05", titulo: "Dune", autor: "Frank Herbert", imagen: "./img/libro65.jpg", precio: 329 },
+        { seccion: "mas_vendido", idLibro: "libroAventura-09", titulo: "Las Minas del Rey Salomón", autor: "H. Rider Haggard", imagen: "./img/libro109.jpg", precio: 109 },
+        { seccion: "mas_vendido", idLibro: "libroNovelas-17", titulo: "Crónica de una Muerte Anunciada", autor: "Gabriel García Márquez", imagen: "./img/libro97.jpg", precio: 343 }
+    ];
+
+    function renderizarSeccionesInicio(items, contenedores) {
+        Object.values(contenedores).forEach(c => {
+            if (c) c.innerHTML = "";
+        });
+
+        items.forEach(item => {
+            const contenedor = contenedores[item.seccion];
+            if (!contenedor) return;
+
+            if (item.imagen && item.imagen.startsWith("./img/")) {
+                const imgPreload = new Image();
+                imgPreload.src = item.imagen;
+            }
+
+            const tarjeta = document.createElement("div");
+            tarjeta.className = "TarjetaLibro";
+
+            const precioFmt = Number(item.precio || 0).toFixed(2);
+            tarjeta.innerHTML = `
+                <img src="${item.imagen || ""}" alt="Portada de ${item.titulo}" height="200" width="120">
+                <h3 class="titulo-libro">${item.titulo}</h3>
+                <p class="autor-libro">${item.autor}</p>
+                <p class="precio-libro">$${precioFmt}</p>
+                <button type="button" class="producto-agregar" id="${item.idLibro}">AGREGAR</button>
+            `;
+
+            contenedor.appendChild(tarjeta);
+        });
+
+        if (typeof actualizarBotonesAgregar === "function") {
+            actualizarBotonesAgregar();
+        } else if (typeof activarBotonesAgregar === "function") {
+            activarBotonesAgregar();
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
         const contenedores = {
             recomendaciones: document.getElementById("banner-recomendaciones"),
@@ -257,10 +377,10 @@
             mas_vendido: document.getElementById("banner-ofertas")
         };
 
-        Object.values(contenedores).forEach(c => {
-            if (c) c.innerHTML = "";
-        });
+        // 1. Pintar de inmediato los libros base de cada sección
+        renderizarSeccionesInicio(SeccionesInicioBase, contenedores);
 
+        // 2. Actualizar en segundo plano con la API
         try {
             const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
             if (!resp.ok) return;
@@ -268,28 +388,7 @@
             const items = await resp.json();
             if (!Array.isArray(items) || items.length === 0) return;
 
-            items.forEach(item => {
-                const contenedor = contenedores[item.seccion];
-                if (!contenedor) return;
-
-                const tarjeta = document.createElement("div");
-                tarjeta.className = "TarjetaLibro";
-
-                const precioFmt = Number(item.precio || 0).toFixed(2);
-                tarjeta.innerHTML = `
-                    <img src="${item.imagen || ""}" alt="Portada de ${item.titulo}" height="200" width="120">
-                    <h3 class="titulo-libro">${item.titulo}</h3>
-                    <p class="autor-libro">${item.autor}</p>
-                    <p class="precio-libro">$${precioFmt}</p>
-                    <button type="button" class="producto-agregar" id="${item.idLibro}">AGREGAR</button>
-                `;
-
-                contenedor.appendChild(tarjeta);
-            });
-
-            if (typeof activarBotonesAgregar === "function") {
-                activarBotonesAgregar();
-            }
+            renderizarSeccionesInicio(items, contenedores);
         } catch (err) {
             console.error("Error cargando libros de secciones de inicio:", err);
         }
