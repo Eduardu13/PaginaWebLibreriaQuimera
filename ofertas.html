@@ -74,11 +74,57 @@
     <script src="scriptBarRebelde.js"></script>
 
     <script>
+    const OfertasBase = [
+    {
+        idLibro: "libroCuentos-13",
+        titulo: "Las Mil y Una Noches",
+        autor: "Anónimo",
+        imagen: "./img/libro153.jpg",
+        precio: 139,
+        precioOferta: 125.1,
+        descuento: 10
+    },
+    {
+        idLibro: "libroRomance-14",
+        titulo: "Cinder",
+        autor: "Marissa Meyer",
+        imagen: "./img/libro34.jpg",
+        precio: 169,
+        precioOferta: 160.55,
+        descuento: 5
+    },
+    {
+        idLibro: "libroCienciaFiccion-04",
+        titulo: "La guerra de los mundos",
+        autor: "H.G. Wells",
+        imagen: "./img/libro64.jpg",
+        precio: 139,
+        precioOferta: 125.1,
+        descuento: 10
+    },
+    {
+        idLibro: "libroCienciaFiccion-11",
+        titulo: "Crónicas Marcianas",
+        autor: "Ray Bradbury",
+        imagen: "./img/libro71.jpg",
+        precio: 268,
+        precioOferta: 254.6,
+        descuento: 5
+    },
+    {
+        idLibro: "libroCienciaFiccion-08",
+        titulo: "¿Sueñan los Androides con Ovejas Eléctricas?",
+        autor: "Philip K. Dick",
+        imagen: "./img/libro68.jpg",
+        precio: 279,
+        precioOferta: 223.2,
+        descuento: 20
+    }
+];
+
     document.addEventListener("DOMContentLoaded", async () => {
         const gridOfertas = document.getElementById("gridOfertas");
         if (!gridOfertas) return;
-
-        gridOfertas.innerHTML = `<p style="text-align:center;width:100%;">Cargando ofertas...</p>`;
 
         function obtenerCarritoLS() {
             const raw = localStorage.getItem("libros-en-carrito");
@@ -98,17 +144,9 @@
             if (num) num.innerText = total;
         }
 
-        guardarCarritoLS(obtenerCarritoLS());
-
-        try {
-            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-
-            const items = await resp.json();
-            const ofertas = (Array.isArray(items) ? items : []).filter(item => item.seccion === "ofertas");
-
-            if (ofertas.length === 0) {
-                gridOfertas.innerHTML = `<p style="text-align:center;width:100%;">Por el momento no hay libros en oferta.</p>`;
+        function renderizarOfertas(ofertas, mensajeVacio = "Por el momento no hay libros en oferta.") {
+            if (!Array.isArray(ofertas) || ofertas.length === 0) {
+                gridOfertas.innerHTML = `<p style="text-align:center;width:100%;">${mensajeVacio}</p>`;
                 return;
             }
 
@@ -146,6 +184,11 @@
                 const tituloEscapado = (item.titulo || "").replace(/"/g, "&quot;");
                 const autorEscapado = (item.autor || "").replace(/"/g, "&quot;");
                 const imagenEscapada = (item.imagen || "").replace(/"/g, "&quot;");
+
+                if (item.imagen && item.imagen.startsWith("./img/")) {
+                    const imgPreload = new Image();
+                    imgPreload.src = item.imagen;
+                }
 
                 return `
                     <div class="TarjetaOferta">
@@ -207,9 +250,24 @@
                     alert(`¡"${titulo}" se agregó a tu carrito correctamente!`);
                 });
             });
+        }
+
+        guardarCarritoLS(obtenerCarritoLS());
+
+        // 1. Pintar de inmediato las ofertas base sin esperar a Render
+        renderizarOfertas(OfertasBase);
+
+        // 2. Sincronizar en segundo plano con la API
+        try {
+            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+            const items = await resp.json();
+            const ofertasApi = (Array.isArray(items) ? items : []).filter(item => item.seccion === "ofertas");
+
+            renderizarOfertas(ofertasApi);
         } catch (err) {
             console.error("Error cargando ofertas:", err);
-            gridOfertas.innerHTML = `<p style="text-align:center;width:100%;">No se pudieron cargar las ofertas en este momento.</p>`;
         }
     });
     </script>
