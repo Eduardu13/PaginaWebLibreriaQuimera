@@ -10,104 +10,157 @@
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="stylecatalogo.css">
-
-    <!-- Css global -->
     <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="menu-movil-quimera.css">
 
-<link rel="stylesheet" href="menu-movil-quimera.css">
-
-    <!-- Y CON ESTO SE PUEDO "VER" LOS ICONOS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- ---------------------------- -->
-
-    <!-- MAS ICONOS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Layout limpio sin barra lateral de categorías */
+        .ColorCuerpo .wrapper {
+            display: block !important;
+            width: 100% !important;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 18px 48px 18px;
+            box-sizing: border-box;
+        }
+
+        .ColorCuerpo aside {
+            display: none !important;
+        }
+
+        .ColorCuerpo main {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        @media (max-width: 768px) {
+            .ColorCuerpo .wrapper {
+                padding: 18px 12px 36px 12px !important;
+            }
+
+            .ColorCuerpo .titulo-principal {
+                text-align: center !important;
+                margin-bottom: 18px !important;
+            }
+
+            .ColorCuerpo #contenedor-productos.contenedor-productos {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+                align-items: stretch !important;
+                width: 100% !important;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 100% !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-img {
+                width: 100% !important;
+                height: 185px !important;
+                object-fit: cover !important;
+                border-radius: 6px;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-detalles {
+                display: flex !important;
+                flex-direction: column !important;
+                flex: 1 1 auto !important;
+                justify-content: space-between !important;
+                gap: 6px;
+                padding-top: 8px;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-titulo {
+                font-size: 0.95rem !important;
+                line-height: 1.25 !important;
+                margin: 0 !important;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-autor {
+                font-size: 0.8rem !important;
+                margin: 0 !important;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-precio {
+                margin: 2px 0 6px 0 !important;
+                font-size: 0.92rem !important;
+            }
+
+            .ColorCuerpo #contenedor-productos .producto-agregar {
+                width: 100% !important;
+                margin-top: auto !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    
     <div class="ColorBarraDeActividades">
         <div class="BarraDeActividadesMargen">
-                <div class="FilaSuperior">
-                    <div class="LogoYTitulo">
-                        <img src="LechuzaLogo.png" class="logo">
-                        <a>    
-                            <h3 style="color: white"> Libreria <br> Quimera</h3>
-                        </a>
-                    </div>
-
-                    <div class="BuscadorHeader">
-                        <form>
-                            <input type="search" name="q" id="inputBuscador" placeholder="Título, Autor o ISBN">
-                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </form>
-                    </div>
-
-                    <div class="AccionesUsuario">
-                        <a href="usuario.html" class="BotonUsuario">
-                            <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
-                        </a>
-
-                        <a href="carrito.html" class="BotonCarro">
-                            <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito</span>
-                        </a>
-                    </div>
+            <div class="FilaSuperior">
+                <div class="LogoYTitulo">
+                    <img src="LechuzaLogo.png" class="logo" alt="Logo Librería Quimera">
+                    <a href="index.html">
+                        <h3 style="color: white"> Libreria <br> Quimera</h3>
+                    </a>
                 </div>
 
-                <div class="FilaInferior">
-                    <nav class="BarraDeActividades">
-                        <a href="index.html">Inicio</a>
-                        <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
-                        <a href="catalogo.html">Catalogo</a>
-                        <a href="novedades.html">Novedades</a>
-                        <a href="contacto.html">Contacto</a>
-                    </nav>
+                <div class="BuscadorHeader">
+                    <form>
+                        <input type="search" name="q" id="inputBuscador" placeholder="Título, Autor o ISBN">
+                        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
                 </div>
-        </div>
-    </div>    
 
-    <div class="ColorCuerpo">
-        
-        <div class="wrapper">
+                <div class="AccionesUsuario">
+                    <a href="usuario.html" class="BotonUsuario">
+                        <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
+                    </a>
 
-            <aside>
+                    <a href="carrito.html" class="BotonCarro">
+                        <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito <span id="numerito" class="numerito">0</span></span>
+                    </a>
+                </div>
+            </div>
 
-                <header>
-                    <h1 class="logo" style="color: #9DAA75">Libreria Quimera</h1>
-                </header>
-
-                <nav>
-                    <ul class="menu">
-
-                        <li><button id="todos" class="boton-menu boton-categoria active">Todos los generos</button></li>
-                        <div id="categorias-dinamicas"></div>
-                        <li><a class="boton-menu boton-carrito " href="carrito.html" style="color: #bc0202;  font-size: 17px;"> <i class="fa-solid fa-cart-arrow-down"></i> <strong> Carrito  <span id="numerito" class="numerito">0 </strong> </span></a></li>
-
-                    </ul>
+            <div class="FilaInferior">
+                <nav class="BarraDeActividades">
+                    <a href="index.html">Inicio</a>
+                    <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
+                    <a href="catalogo.html">Catalogo</a>
+                    <a href="novedades.html">Novedades</a>
+                    <a href="contacto.html">Contacto</a>
                 </nav>
-
-                <footer>
-                    <p class="text-footer"></p>
-                </footer>
-            </aside>
-
-            <main>
-                <h2 class="titulo-principal" id="titulo-principal"> Todo los libros</h2>
-                <div id="contenedor-productos" class="contenedor-productos">
-                   
-                    <!-- Esto se va a llenar con JS -->
-
-                </div>
-            </main>
-
+            </div>
         </div>
-
     </div>
 
-    
+    <div class="ColorCuerpo">
+        <div class="wrapper">
+            <main>
+                <h2 class="titulo-principal" id="titulo-principal">Todos los libros</h2>
+                <div id="contenedor-productos" class="contenedor-productos">
+                    <!-- Esto se va a llenar con JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
     <script src="scriptCatalogo.js"></script>
     <script src="scriptBarRebelde.js"></script>
     <script src="scriptBuscador.js"></script>
-
     <script src="menu-movil-quimera.js"></script>
 </body>
 </html>

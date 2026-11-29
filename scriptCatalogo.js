@@ -3147,7 +3147,6 @@
 
 
 // ]
-
 let LibrosArray = [];
 let OfertasMap = new Map();
 const API_URL = "https://apilibreriaquimera.onrender.com";
@@ -3179,7 +3178,6 @@ function guardarCacheJSON(clave, valor) {
     }
 }
 
-// Categorías iniciales para mostrar el menú al instante mientras responde la API.
 const CategoriasBase = [
     "Clásicos",
     "Romance",
@@ -3192,7 +3190,6 @@ const CategoriasBase = [
     "Manga"
 ];
 
-// Arreglo inicial completo para mostrar el catálogo al instante mientras responde la API.
 const LibrosBase = [
     // Libros de clasicos ------------------------------------------------------------------------------------------
     { id: "libroClasico-01", titulo: "Don Quijote de la Mancha", imagen: "./img/libro1.png", autor: "Miguel de Cervantes", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 349 },
@@ -3445,6 +3442,39 @@ async function cargarMapaOfertas() {
     }
 }
 
+function filtrarCatalogoPorCategoria(categoriaParam) {
+    const rawCat = String(categoriaParam || "").trim();
+    const idSeleccionado = normalizarIdCategoria(rawCat);
+
+    if (!idSeleccionado || idSeleccionado === "todos" || idSeleccionado === "todoslosgeneros") {
+        if (tituloPrincipal) {
+            tituloPrincipal.innerText = "Todos los libros";
+        }
+        cargarLibros(LibrosArray);
+        return;
+    }
+
+    const productosFiltrados = LibrosArray.filter(producto => {
+        const idCatProd = normalizarIdCategoria(producto.categoria?.id || "");
+        const idNomProd = normalizarIdCategoria(producto.categoria?.nombre || "");
+        return idCatProd === idSeleccionado || idNomProd === idSeleccionado || idNomProd.includes(idSeleccionado);
+    });
+
+    const libroCoincidente = LibrosArray.find(producto => {
+        const idCatProd = normalizarIdCategoria(producto.categoria?.id || "");
+        const idNomProd = normalizarIdCategoria(producto.categoria?.nombre || "");
+        return idCatProd === idSeleccionado || idNomProd === idSeleccionado || idNomProd.includes(idSeleccionado);
+    });
+
+    if (tituloPrincipal) {
+        tituloPrincipal.innerText = rawCat || libroCoincidente?.categoria?.nombre || "Catálogo";
+    }
+
+    cargarLibros(productosFiltrados);
+}
+
+window.filtrarCatalogoPorCategoria = filtrarCatalogoPorCategoria;
+
 function asignarEventosCategorias() {
     botonesCategorias = document.querySelectorAll(".boton-categoria");
 
@@ -3453,29 +3483,11 @@ function asignarEventosCategorias() {
             botonesCategorias.forEach(b => b.classList.remove("active"));
             e.currentTarget.classList.add("active");
 
-            if (e.currentTarget.id !== "todos") {
-                const idSeleccionado = normalizarIdCategoria(e.currentTarget.id);
-                const productosBoton = LibrosArray.filter(
-                    producto => normalizarIdCategoria(producto.categoria?.id || producto.categoria?.nombre) === idSeleccionado
-                );
-                const libroCategoria = LibrosArray.find(
-                    producto => normalizarIdCategoria(producto.categoria?.id || producto.categoria?.nombre) === idSeleccionado
-                );
-
-                if (tituloPrincipal) {
-                    tituloPrincipal.innerText =
-                        e.currentTarget.dataset.nombre ||
-                        e.currentTarget.innerText.trim() ||
-                        libroCategoria?.categoria?.nombre ||
-                        "Catálogo";
-                }
-
-                cargarLibros(productosBoton);
+            if (e.currentTarget.id === "todos") {
+                filtrarCatalogoPorCategoria("todos");
             } else {
-                if (tituloPrincipal) {
-                    tituloPrincipal.innerText = "Todos los libros";
-                }
-                cargarLibros(LibrosArray);
+                const nombreCat = e.currentTarget.dataset.nombre || e.currentTarget.innerText.trim();
+                filtrarCatalogoPorCategoria(nombreCat || e.currentTarget.id);
             }
         });
     });
@@ -3514,15 +3526,12 @@ function pintarCategoriasEnMenu(categorias) {
 }
 
 async function cargarCategoriasMenu() {
-    const menuUl = document.querySelector("aside nav ul.menu");
-    if (!menuUl) return;
-
     const categoriasCache = leerCacheJSON(CACHE_CATEGORIAS_KEY, null);
     const iniciales = Array.isArray(categoriasCache) && categoriasCache.length > 0
         ? categoriasCache
         : CategoriasBase;
 
-    if (Array.isArray(iniciales) && iniciales.length > 0) {
+    if (document.querySelector("aside nav ul.menu") && Array.isArray(iniciales) && iniciales.length > 0) {
         pintarCategoriasEnMenu(iniciales);
     }
 
@@ -3540,7 +3549,9 @@ async function cargarCategoriasMenu() {
 
         if (categoriasApi.length > 0) {
             guardarCacheJSON(CACHE_CATEGORIAS_KEY, categoriasApi);
-            pintarCategoriasEnMenu(categoriasApi);
+            if (document.querySelector("aside nav ul.menu")) {
+                pintarCategoriasEnMenu(categoriasApi);
+            }
         }
     } catch (err) {
         console.warn("No se pudieron cargar categorías desde la API:", err);
@@ -3581,7 +3592,13 @@ function mapearLibrosConOfertas(datosApi) {
 
 function renderizarEstadoCatalogo() {
     if (document.querySelector("#contenedor-productos")) {
-        cargarLibros(LibrosArray);
+        const params = new URLSearchParams(window.location.search);
+        const categoriaUrl = params.get("categoria");
+        if (categoriaUrl) {
+            filtrarCatalogoPorCategoria(categoriaUrl);
+        } else {
+            cargarLibros(LibrosArray);
+        }
     } else {
         actualizarBotonesAgregar();
     }
