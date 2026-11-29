@@ -85,10 +85,6 @@
             <div class="contenedor-ranking" id="contenedorRankingQuincena">
                 <p style="text-align: center; width: 100%;">Cargando más buscados...</p>
             </div>
-
-            <!-- <div class="contenedor-ver-mas-top">
-                <button type="button" class="boton-cargar-top" id="boton-tendencias" onclick="mostrarMasTendencias()">Ver más tendencias <i class="bi bi-arrow-down-short"></i></button>
-            </div> -->
         </section>
 
         <section class="seccion-autor">
@@ -112,9 +108,57 @@
     <script src="scriptBarRebelde.js"></script>
 
     <script>
+    const CACHE_NOVEDADES_PAGINA_KEY = "quimera_cache_pagina_novedades";
+    const CACHE_BUSCADOS_QUINCENA_KEY = "quimera_cache_mas_buscados_quincena";
+    const CACHE_NOVEDADES_OFERTAS_KEY = "quimera_cache_novedades_ofertas";
+
+    const NovedadesDestacadasBase = [
+        {
+            idLibro: "libroClasico-01",
+            titulo: "Don Quijote de la Mancha",
+            autor: "Miguel de Cervantes",
+            imagen: "./img/libro1.png",
+            precio: 349,
+            etiqueta: "Muy intersante",
+            descripcion: "Don Quijote de la Mancha ,escrita por Miguel de Cervantes"
+        },
+        {
+            idLibro: "libro-25",
+            titulo: "Hunter x Hunter, Vol. 1",
+            autor: "Volumen 1: El día de la partida",
+            imagen: "./img/libro25.jpg",
+            precio: 156,
+            etiqueta: "Recién llegado",
+            descripcion: "El primer volumen de Hunter × Hunter"
+        }
+    ];
+
+    const MasBuscadosQuincenaBase = [
+        { idLibro: "libroClasico-18", titulo: "El Alquimista", autor: "Paulo Coelho", imagen: "./img/libro18.jpg", precio: 199 },
+        { idLibro: "libroNovelas-18", titulo: "La Metafísica de los Tubos", autor: "Amélie Nothomb", imagen: "./img/libro98.jpg", precio: 149 },
+        { idLibro: "libroCienciaFiccion-15", titulo: "El Marciano", autor: "Andy Weir", imagen: "./img/libro75.jpg", precio: 479 },
+        { idLibro: "libroFantasia-02", titulo: "Una corte de niebla y furia", autor: "Sarah J. Maas", imagen: "./img/libro42.jpg", precio: 298 },
+        { idLibro: "libroRomance-01", titulo: "Besos de Canelo y Hielo", autor: "Estela Bescós", imagen: "./img/libro21.jpg", precio: 349 }
+    ];
+
     document.addEventListener("DOMContentLoaded", async () => {
         const bloqueDestacado = document.getElementById("bloqueNovedadesDestacadas");
         const contenedorRanking = document.getElementById("contenedorRankingQuincena");
+
+        function leerCache(clave, fallback) {
+            try {
+                const raw = localStorage.getItem(clave);
+                return raw !== null ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function guardarCache(clave, valor) {
+            try {
+                localStorage.setItem(clave, JSON.stringify(valor));
+            } catch {}
+        }
 
         function obtenerCarritoLS() {
             const raw = localStorage.getItem("libros-en-carrito");
@@ -205,22 +249,21 @@
             alert(`¡"${libroDatos.titulo}" se agregó a tu carrito correctamente!`);
         }
 
-        try {
-            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        function precargarPortada(src) {
+            if (src && src.startsWith("./img/")) {
+                const img = new Image();
+                img.src = src;
+            }
+        }
 
-            const items = await resp.json();
-            const lista = Array.isArray(items) ? items : [];
-
+        function renderizarPaginaNovedades(novedades, buscados, ofertasArr) {
             const mapaOfertas = new Map();
-            lista
-                .filter(x => x.seccion === "ofertas")
-                .forEach(x => mapaOfertas.set(String(x.idLibro), x));
+            (Array.isArray(ofertasArr) ? ofertasArr : []).forEach(x => {
+                mapaOfertas.set(String(x.idLibro), x);
+            });
 
             if (bloqueDestacado) {
-                const novedades = lista.filter(x => x.seccion === "pagina_novedades");
-
-                if (novedades.length === 0) {
+                if (!Array.isArray(novedades) || novedades.length === 0) {
                     bloqueDestacado.innerHTML = `<p style="text-align: center; width: 100%;">No hay libros en novedades todavía.</p>`;
                 } else {
                     bloqueDestacado.innerHTML = novedades.map((item, idx) => {
@@ -229,6 +272,8 @@
                         const precioNormal = Number(item.precio || 0);
                         const oferta = calcularOfertaItem(precioNormal, mapaOfertas.get(String(item.idLibro)));
                         const precioFinal = oferta.precioFinal;
+
+                        precargarPortada(item.imagen);
 
                         const tituloEsc = (item.titulo || "").replace(/"/g, "&quot;");
                         const autorEsc = (item.autor || "").replace(/"/g, "&quot;");
@@ -268,6 +313,10 @@
                         `;
                     }).join("");
 
+                    if (typeof window.lanzamientoActual !== "undefined") {
+                        window.lanzamientoActual = 0;
+                    }
+
                     bloqueDestacado.querySelectorAll(".btn-novedad-agregar").forEach(btn => {
                         btn.addEventListener("click", () => {
                             agregarLibroDesdeNovedades({
@@ -283,9 +332,7 @@
             }
 
             if (contenedorRanking) {
-                const buscados = lista.filter(x => x.seccion === "mas_buscados_quincena");
-
-                if (buscados.length === 0) {
+                if (!Array.isArray(buscados) || buscados.length === 0) {
                     contenedorRanking.innerHTML = `<p style="text-align: center; width: 100%;">No hay libros en Los Más Buscados de la Quincena todavía.</p>`;
                 } else {
                     contenedorRanking.innerHTML = buscados.map((item, idx) => {
@@ -293,6 +340,8 @@
                         const precioNormal = Number(item.precio || 0);
                         const oferta = calcularOfertaItem(precioNormal, mapaOfertas.get(String(item.idLibro)));
                         const precioFinal = oferta.precioFinal;
+
+                        precargarPortada(item.imagen);
 
                         const desdeCatalogo = Array.isArray(window.LibrosArray)
                             ? window.LibrosArray.find(l => String(l.id) === String(item.idLibro))
@@ -344,14 +393,32 @@
                     });
                 }
             }
+        }
+
+        const novedadesIniciales = leerCache(CACHE_NOVEDADES_PAGINA_KEY, NovedadesDestacadasBase);
+        const buscadosIniciales = leerCache(CACHE_BUSCADOS_QUINCENA_KEY, MasBuscadosQuincenaBase);
+        const ofertasIniciales = leerCache(CACHE_NOVEDADES_OFERTAS_KEY, []);
+
+        renderizarPaginaNovedades(novedadesIniciales, buscadosIniciales, ofertasIniciales);
+
+        try {
+            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+            const items = await resp.json();
+            const lista = Array.isArray(items) ? items : [];
+
+            const novedadesApi = lista.filter(x => x.seccion === "pagina_novedades");
+            const buscadosApi = lista.filter(x => x.seccion === "mas_buscados_quincena");
+            const ofertasApi = lista.filter(x => x.seccion === "ofertas");
+
+            guardarCache(CACHE_NOVEDADES_PAGINA_KEY, novedadesApi);
+            guardarCache(CACHE_BUSCADOS_QUINCENA_KEY, buscadosApi);
+            guardarCache(CACHE_NOVEDADES_OFERTAS_KEY, ofertasApi);
+
+            renderizarPaginaNovedades(novedadesApi, buscadosApi, ofertasApi);
         } catch (err) {
             console.error("Error cargando novedades:", err);
-            if (bloqueDestacado) {
-                bloqueDestacado.innerHTML = `<p style="text-align: center; width: 100%;">Error al cargar las novedades.</p>`;
-            }
-            if (contenedorRanking) {
-                contenedorRanking.innerHTML = `<p style="text-align: center; width: 100%;">Error al cargar más buscados.</p>`;
-            }
         }
     });
     </script>

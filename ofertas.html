@@ -9,16 +9,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
 
-    <!-- Css global -->
     <link rel="stylesheet" href="global.css">
-    
     <link rel="stylesheet" href="styleofertas.css">
-
     <link rel="stylesheet" href="stylecatalogo.css">
 
-    <!-- Y CON ESTO SE PUEDO "VER" LOS ICONOS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- ---------------------------- -->
 </head>
 <body>
     
@@ -74,62 +69,64 @@
     <script src="scriptBarRebelde.js"></script>
 
     <script>
-   const OfertasBase = [
-    {
-        idLibro: "libroCienciaFiccion-08",
-        titulo: "¿Sueñan los Androides con Ovejas Eléctricas?",
-        autor: "Philip K. Dick",
-        imagen: "./img/libro68.jpg",
-        precio: 279,
-        precioOferta: 223.2,
-        descuento: 20
-    },
-    {
-        idLibro: "libroCienciaFiccion-11",
-        titulo: "Crónicas Marcianas",
-        autor: "Ray Bradbury",
-        imagen: "./img/libro71.jpg",
-        precio: 268,
-        precioOferta: 254.6,
-        descuento: 5
-    },
-    {
-        idLibro: "libroCienciaFiccion-04",
-        titulo: "La guerra de los mundos",
-        autor: "H.G. Wells",
-        imagen: "./img/libro64.jpg",
-        precio: 139,
-        precioOferta: 125.1,
-        descuento: 10
-    },
-    {
-        idLibro: "libroRomance-14",
-        titulo: "Cinder",
-        autor: "Marissa Meyer",
-        imagen: "./img/libro34.jpg",
-        precio: 169,
-        precioOferta: 160.55,
-        descuento: 5
-    },
-    {
-        idLibro: "libro-25",
-        titulo: "Hunter x Hunter, Vol. 1",
-        autor: "Volumen 1: El día de la partida",
-        imagen: "./img/libro25.jpg",
-        precio: 156,
-        precioOferta: 140.4,
-        descuento: 10
-    },
-    {
-        idLibro: "libroCuentos-13",
-        titulo: "Las Mil y Una Noches",
-        autor: "Anónimo",
-        imagen: "./img/libro153.jpg",
-        precio: 139,
-        precioOferta: 125.1,
-        descuento: 10
-    }
-];
+    const CACHE_OFERTAS_KEY = "quimera_cache_ofertas_lista";
+
+    const OfertasBase = [
+        {
+            idLibro: "libroCienciaFiccion-08",
+            titulo: "¿Sueñan los Androides con Ovejas Eléctricas?",
+            autor: "Philip K. Dick",
+            imagen: "./img/libro68.jpg",
+            precio: 279,
+            precioOferta: 223.2,
+            descuento: 20
+        },
+        {
+            idLibro: "libroCienciaFiccion-11",
+            titulo: "Crónicas Marcianas",
+            autor: "Ray Bradbury",
+            imagen: "./img/libro71.jpg",
+            precio: 268,
+            precioOferta: 254.6,
+            descuento: 5
+        },
+        {
+            idLibro: "libroCienciaFiccion-04",
+            titulo: "La guerra de los mundos",
+            autor: "H.G. Wells",
+            imagen: "./img/libro64.jpg",
+            precio: 139,
+            precioOferta: 125.1,
+            descuento: 10
+        },
+        {
+            idLibro: "libroRomance-14",
+            titulo: "Cinder",
+            autor: "Marissa Meyer",
+            imagen: "./img/libro34.jpg",
+            precio: 169,
+            precioOferta: 160.55,
+            descuento: 5
+        },
+        {
+            idLibro: "libro-25",
+            titulo: "Hunter x Hunter, Vol. 1",
+            autor: "Volumen 1: El día de la partida",
+            imagen: "./img/libro25.jpg",
+            precio: 156,
+            precioOferta: 140.4,
+            descuento: 10
+        },
+        {
+            idLibro: "libroCuentos-13",
+            titulo: "Las Mil y Una Noches",
+            autor: "Anónimo",
+            imagen: "./img/libro153.jpg",
+            precio: 139,
+            precioOferta: 125.1,
+            descuento: 10
+        }
+    ];
 
     document.addEventListener("DOMContentLoaded", async () => {
         const gridOfertas = document.getElementById("gridOfertas");
@@ -263,16 +260,29 @@
 
         guardarCarritoLS(obtenerCarritoLS());
 
-        // 1. Pintar de inmediato las ofertas base sin esperar a Render
-        renderizarOfertas(OfertasBase);
+        let ofertasIniciales = OfertasBase;
+        try {
+            const cacheRaw = localStorage.getItem(CACHE_OFERTAS_KEY);
+            if (cacheRaw !== null) {
+                const parsed = JSON.parse(cacheRaw);
+                if (Array.isArray(parsed)) {
+                    ofertasIniciales = parsed;
+                }
+            }
+        } catch {}
 
-        // 2. Sincronizar en segundo plano con la API
+        renderizarOfertas(ofertasIniciales);
+
         try {
             const resp = await fetch("https://apilibreriaquimera.onrender.com/api/admin/secciones-libros");
             if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
             const items = await resp.json();
             const ofertasApi = (Array.isArray(items) ? items : []).filter(item => item.seccion === "ofertas");
+
+            try {
+                localStorage.setItem(CACHE_OFERTAS_KEY, JSON.stringify(ofertasApi));
+            } catch {}
 
             renderizarOfertas(ofertasApi);
         } catch (err) {
