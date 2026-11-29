@@ -1,9 +1,9 @@
 // =========================================================
-// 1. ANIMACIONES DE DESLIZAMIENTO (Tus funciones originales)
+// 1. ANIMACIONES DE DESLIZAMIENTO (Compatible con PC y móvil)
 // =========================================================
 if (document.getElementById('Registrate')) {
     document.getElementById('Registrate').onclick = () => {
-        document.getElementById('Registro').style.transform = "translateX(-420px)";
+        document.getElementById('Registro').style.transform = "translateX(-50%)";
     };
 }
 
@@ -19,15 +19,14 @@ if (document.getElementById('RegistroNuevo')) {
 const btnCrearCuenta = document.getElementById('btnCrearCuenta');
 if (btnCrearCuenta) {
     btnCrearCuenta.onclick = async (event) => {
-        event.preventDefault(); // Evita que la página se recargue
+        event.preventDefault();
 
-        // AQUI CAMBIAMOS LOS NOMBRES PARA QUE COINCIDAN CON TU C# EXACTAMENTE
         const datos = {
-            Nombre: document.getElementById('regNombre').value,
-            Apellido: document.getElementById('regApellido').value,
-            Correo: document.getElementById('regCorreo').value,
-            Contrasena: document.getElementById('regPassword').value, // Era "password", C# espera "Contrasena"
-            Telefono: document.getElementById('regTelefono').value
+            Nombre: document.getElementById('regNombre').value.trim(),
+            Apellido: document.getElementById('regApellido').value.trim(),
+            Correo: document.getElementById('regCorreo').value.trim(),
+            Contrasena: document.getElementById('regPassword').value,
+            Telefono: document.getElementById('regTelefono').value.trim()
         };
 
         if (!datos.Nombre || !datos.Apellido || !datos.Correo || !datos.Contrasena) {
@@ -36,27 +35,33 @@ if (btnCrearCuenta) {
         }
 
         try {
-            // ACTUALIZADO AL PUERTO 7270 Y RUTA /api/registro
-            let respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/registro', {
+            const respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/registro', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(datos)
             });
 
-            let resultado = await respuesta.json();
+            const texto = await respuesta.text();
+            let resultado = {};
+            try {
+                resultado = texto ? JSON.parse(texto) : {};
+            } catch {
+                resultado = { mensaje: texto };
+            }
 
-            if (respuesta.ok) { // C# manda status 200 si todo sale bien
-                alert(resultado.mensaje);
+            if (respuesta.ok) {
+                alert(resultado.mensaje || "¡Cuenta creada con éxito!");
                 document.getElementById('Registro').style.transform = "translateX(0)";
             } else {
-                alert("Error: " + resultado.mensaje);
+                alert(resultado.mensaje || "No se pudo completar el registro. Verifica tus datos.");
             }
         } catch (error) {
             console.error(error);
-            alert("No se pudo conectar con el servidor local. Verifica que Visual Studio esté en Play (Puerto 7270).");
+            alert("No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.");
         }
     };
 }
+
 // =========================================================
 // 3. VALIDAR CUENTA E INICIAR SESIÓN (GUARDANDO LA SESIÓN)
 // =========================================================
@@ -67,9 +72,8 @@ if (btnIngresar) {
     btnIngresar.onclick = async (event) => {
         event.preventDefault();
 
-        // NOMBRES EXACTOS PARA C#
         const datos = {
-            Correo: document.getElementById('loginCorreo').value,
+            Correo: document.getElementById('loginCorreo').value.trim(),
             Contrasena: document.getElementById('loginPassword').value
         };
 
@@ -79,18 +83,23 @@ if (btnIngresar) {
         }
 
         try {
-            // ACTUALIZADO AL PUERTO 7270 Y RUTA /api/login
-            let respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/login', {
+            const respuesta = await fetch('https://apilibreriaquimera.onrender.com/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(datos)
             });
 
-            let resultado = await respuesta.json();
+            const texto = await respuesta.text();
+            let resultado = {};
+            try {
+                resultado = texto ? JSON.parse(texto) : {};
+            } catch {
+                resultado = { mensaje: texto };
+            }
 
             if (respuesta.ok) {
                 const idUsuario = resultado.id ?? resultado.id_usuario;
-                const correoIngresado = datos.Correo.trim();
+                const correoIngresado = datos.Correo;
 
                 localStorage.setItem('usuarioQuimera', JSON.stringify({
                     id: idUsuario,
@@ -106,12 +115,14 @@ if (btnIngresar) {
                     alert("¡Bienvenido a Librería Quimera!");
                     window.location.href = "index.html";
                 }
+            } else if (respuesta.status === 401 || respuesta.status === 400 || respuesta.status === 404) {
+                alert(resultado.mensaje || "Correo o contraseña incorrectos.");
             } else {
-                alert(resultado.mensaje);
+                alert(resultado.mensaje || "Ocurrió un error al iniciar sesión.");
             }
         } catch (error) {
             console.error(error);
-            alert("No se pudo conectar con el servidor local. Verifica que Visual Studio esté en Play (Puerto 7270).");
+            alert("No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.");
         }
     };
 }
