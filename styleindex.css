@@ -300,11 +300,28 @@
         transform: translateX(-100%);
         transition: transform 0.25s ease;
         overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #9DAA75 #edf2e2;
         box-shadow: 4px 0 18px rgba(0, 0, 0, 0.28) !important;
     }
 
     .DrawerMenuQuimera.abierto {
         transform: translateX(0) !important;
+    }
+
+    .DrawerMenuQuimera::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .DrawerMenuQuimera::-webkit-scrollbar-track {
+        background: #edf2e2;
+    }
+
+    .DrawerMenuQuimera::-webkit-scrollbar-thumb {
+        background-color: #9DAA75;
+        border-radius: 10px;
     }
 
     .DrawerCabeceraQuimera {

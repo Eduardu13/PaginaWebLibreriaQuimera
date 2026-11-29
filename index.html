@@ -497,12 +497,16 @@
             if (!drawer || !overlay) return;
             drawer.classList.add("abierto");
             overlay.classList.add("abierto");
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
         }
 
         function cerrarMenu() {
             if (!drawer || !overlay) return;
             drawer.classList.remove("abierto");
             overlay.classList.remove("abierto");
+            document.documentElement.style.overflow = "";
+            document.body.style.overflow = "";
         }
 
         if (btnAbrir) btnAbrir.addEventListener("click", abrirMenu);
