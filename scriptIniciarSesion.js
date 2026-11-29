@@ -1,6 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
     const CORREO_ADMIN = "admin@quimera.com";
 
+    function irAPerfilORol(correo) {
+        if ((correo || "").toLowerCase() === CORREO_ADMIN.toLowerCase()) {
+            window.location.href = "admin.html";
+        } else {
+            window.location.href = "perfil.html";
+        }
+    }
+
     // =========================================================
     // 1. ANIMACIONES DE DESLIZAMIENTO (Compatible con PC y móvil)
     // =========================================================
@@ -81,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================
-    // 3. VALIDAR CUENTA E INICIAR SESIÓN (GUARDANDO LA SESIÓN)
+    // 3. VALIDAR CUENTA E INICIAR SESIÓN -> IR A PERFIL.HTML
     // =========================================================
     const btnIngresar = document.getElementById("btnIngresar");
     if (btnIngresar) {
@@ -130,11 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         correo: correoFinal
                     }));
 
-                    if (correoFinal.toLowerCase() === CORREO_ADMIN.toLowerCase()) {
-                        window.location.href = "admin.html";
-                    } else {
-                        window.location.href = "index.html";
-                    }
+                    irAPerfilORol(correoFinal);
                 } else {
                     alert(resultado.mensaje || "Correo o contraseña incorrectos.");
                     btnIngresar.disabled = false;
