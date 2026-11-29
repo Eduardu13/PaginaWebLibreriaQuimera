@@ -3147,7 +3147,6 @@
 
 
 // ]
-
 let LibrosArray = [];
 let OfertasMap = new Map();
 const API_URL = "https://apilibreriaquimera.onrender.com";
@@ -3157,6 +3156,19 @@ let botonesCategorias = document.querySelectorAll(".boton-categoria");
 const tituloPrincipal = document.querySelector("#titulo-principal");
 let botonesAgregar = document.querySelectorAll(".producto-agregar");
 const numerito = document.querySelector("#numerito");
+
+// Categorías iniciales para mostrar el menú al instante mientras responde la API.
+const CategoriasBase = [
+    "Clásicos",
+    "Romance",
+    "Fantasía",
+    "Ciencia Ficción",
+    "Novelas",
+    "Aventura",
+    "Cocina",
+    "Cuentos",
+    "Manga"
+];
 
 // Arreglo inicial para mostrar el catálogo al instante mientras responde la API.
 // Completa aquí con el resto de los objetos de tu arreglo anterior.
@@ -3341,13 +3353,17 @@ async function cargarCategoriasMenu() {
     const menuUl = document.querySelector("aside nav ul.menu");
     if (!menuUl) return;
 
-    // 1. Pintar de inmediato con las categorías disponibles en LibrosArray
+    // 1. Pintar de inmediato categorías base o las que existan en LibrosArray
     const categoriasLocales = obtenerCategoriasDesdeArreglo(LibrosArray);
-    if (categoriasLocales.length > 0) {
-        pintarCategoriasEnMenu(categoriasLocales);
+    const categoriasIniciales = CategoriasBase.length > 0
+        ? [...new Set([...CategoriasBase, ...categoriasLocales])]
+        : categoriasLocales;
+
+    if (categoriasIniciales.length > 0) {
+        pintarCategoriasEnMenu(categoriasIniciales);
     }
 
-    // 2. Consultar la API en segundo plano y actualizar si hay categorías nuevas o distintas
+    // 2. Actualizar en segundo plano con la API
     try {
         const resp = await fetch(`${API_URL}/api/admin/categorias`);
         if (!resp.ok) return;
