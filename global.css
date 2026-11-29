@@ -2,11 +2,18 @@
    ESTILOS GLOBALES - QUIMERA LIBRERÍA
    ======================================================= */
 
-body {
+html, body {
     background-color: #FFFFFF;
     font-family: "Marcellus", serif;
     padding: 0;
     margin: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
 }
 
 /* =======================================================
@@ -14,8 +21,8 @@ body {
    ======================================================= */
 .BarraDeActividadesMargen {
     background-color: #93A269;
-    width: 100%; 
-    position: relative; 
+    width: 100%;
+    position: relative;
     z-index: 10;
     display: flex;
     flex-direction: column;
@@ -29,12 +36,14 @@ body {
     width: 90%;
     margin: 0 auto;
     padding: 10px 40px;
+    gap: 15px;
 }
 
 .LogoYTitulo {
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-shrink: 0;
 }
 
 .LogoYTitulo a {
@@ -42,7 +51,7 @@ body {
 }
 
 .BarraDeActividadesMargen h3 {
-    color: #D4AF37; 
+    color: #D4AF37;
     margin: 0;
 }
 
@@ -50,6 +59,7 @@ body {
     flex: 1;
     max-width: 550px;
     margin: 0 30px;
+    min-width: 0;
 }
 
 .BuscadorHeader form {
@@ -62,7 +72,7 @@ body {
     width: 100%;
     padding: 10px 50px 10px 20px;
     border: none;
-    border-radius: 25px; 
+    border-radius: 25px;
     font-size: 0.95rem;
     outline: none;
     color: #1A3636;
@@ -70,12 +80,12 @@ body {
 }
 
 .BuscadorHeader button {
-    position: absolute ;  
+    position: absolute;
     right: 0;
     top: 0;
     height: 100%;
     width: 50px;
-    background-color: #e4edd0; 
+    background-color: #e4edd0;
     border: none;
     border-top-right-radius: 25px;
     border-bottom-right-radius: 25px;
@@ -93,42 +103,47 @@ body {
     display: flex;
     gap: 20px;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .FilaInferior {
-    background-color:#e4edd0; 
+    background-color: #e4edd0;
     width: 100%;
 }
 
 .BarraDeActividades {
-    display: flex; 
+    display: flex;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
     margin-left: auto;
     margin-right: auto;
-    max-width: 1200px;  
-    width: 90%;         
+    max-width: 1200px;
+    width: 90%;
     padding: 5px 40px;
     font-size: 1.1rem;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .logo {
     width: 130px;
+    max-width: 100%;
+    height: auto;
 }
 
-.BarraDeActividadesMargen a { 
-    text-decoration: none; 
+.BarraDeActividadesMargen a {
+    text-decoration: none;
     color: black;
     font-weight: bold;
-    transition: all 0.3s ease; 
-    padding: 10px 20px;     
-    display: inline-flex;   
-    align-items: center;    
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
 }
 
 .BarraDeActividadesMargen a:hover {
-    transform: translateY(-4px); 
+    transform: translateY(-4px);
 }
 
 .BotonCarro i, .BotonUsuario i {
@@ -142,7 +157,7 @@ body {
 .OfertasColor, .Ofertas,
 .NovedadesColor, .Novedades {
     background-color: #FFFFFF;
-    width: 100%; 
+    width: 100%;
     padding: 40px 0;
     text-align: center;
 }
@@ -151,8 +166,8 @@ body {
     border-bottom: 2px solid #EAEAEA;
 }
 
-.RecomendacionesColor h2, .Recomendaciones h2, 
-.OfertasColor h2, .Ofertas h2, 
+.RecomendacionesColor h2, .Recomendaciones h2,
+.OfertasColor h2, .Ofertas h2,
 .NovedadesColor h2, .Novedades h2 {
     color: #1A3636 !important;
     margin-bottom: 40px;
@@ -187,20 +202,20 @@ body {
     padding: 15px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* El secreto para empujar el botón al fondo */
-    height: auto; /* Forzar simetría en las filas */
-    box-sizing: border-box;
+    justify-content: space-between;
+    height: auto;
+    min-width: 0;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative; /* Crítico para las etiquetas flotantes de oferta */
+    position: relative;
     text-align: left;
 }
 
-/* Excepción de ancho estricto solo para las tarjetas del Index */
+/* Excepción de ancho estricto solo para las tarjetas del Index en escritorio */
 .TarjetaLibro {
-    width: 190px !important; 
-    min-width: 190px !important;
-    max-width: 190px !important; 
-    flex: 0 0 190px !important;  
+    width: 190px;
+    min-width: 190px;
+    max-width: 190px;
+    flex: 0 0 190px;
 }
 
 /* Efecto hover unificado */
@@ -212,27 +227,27 @@ body {
 /* B. PORTADAS ESTANDARIZADAS */
 .TarjetaLibro img, .Oferta-Img, .producto-img {
     width: 100% !important;
-    height: 240px !important; /* Altura perfecta e inamovible */
-    object-fit: cover !important; /* Recorte inteligente */
-    object-position: center top !important; 
+    height: 240px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
     border-radius: 4px;
     margin-bottom: 12px;
 }
 
-/* C. CONTENEDORES INTERNOS (Para que los textos largos no rompan el diseño) */
+/* C. CONTENEDORES INTERNOS */
 .Oferta-Info, .producto-detalles {
     display: flex;
     flex-direction: column;
-    flex-grow: 1; /* Ocupa el espacio que sobre */
+    flex-grow: 1;
 }
 
 /* D. TIPOGRAFÍA INTERNA UNIFICADA */
 .TarjetaLibro h3, .TarjetaLibro h4, .TarjetaLibro .Titulo,
 .TarjetaOferta .titulo-libro {
     font-size: 1.1rem;
-    color: #1A3636; 
+    color: #1A3636;
     margin: 10px 0 5px 0;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); 
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .TarjetaLibro p, .TarjetaLibro .Autor,
@@ -245,7 +260,7 @@ body {
 .TarjetaLibro .precio-libro, .TarjetaLibro .Precio, .TarjetaLibro p:last-of-type {
     font-size: 1.2rem;
     font-weight: bold;
-    color: #D4AF37; 
+    color: #D4AF37;
     margin: 10px 0 20px 0;
 }
 
@@ -260,7 +275,7 @@ body {
     border-radius: 15px;
     cursor: pointer;
     width: 100%;
-    margin-top: auto; /* Esta es la instrucción que clava el botón al piso */
+    margin-top: auto;
     transition: background-color .25s, color .25s, transform .1s;
 }
 
@@ -279,7 +294,7 @@ body {
 }
 
 .TituloOfertas {
-    color: #1A3636; 
+    color: #1A3636;
     text-align: center;
     margin-bottom: 30px;
     font-size: 2rem;
@@ -299,30 +314,31 @@ body {
     position: absolute;
     top: 10px;
     left: 10px;
-    background-color: #c9302c; 
+    background-color: #c9302c;
     color: white;
     padding: 5px 10px;
     font-weight: bold;
     font-size: 0.85rem;
     border-radius: 4px;
-    z-index: 10; 
+    z-index: 10;
 }
 
 .PreciosContenedor {
     display: flex;
     align-items: center;
-    gap: 10px; 
+    gap: 10px;
     margin: 15px 0;
+    flex-wrap: wrap;
 }
 
 .PrecioViejo {
-    text-decoration: line-through; 
+    text-decoration: line-through;
     color: #999;
     font-size: 0.95rem;
 }
 
 .PrecioNuevo {
-    color: #c9302c; 
+    color: #c9302c;
     font-size: 1.3rem;
     font-weight: bold;
 }
@@ -333,15 +349,15 @@ body {
 .BannerIntermedio {
     width: 90%;
     max-width: 1200px;
-    margin: 40px auto; 
+    margin: 40px auto;
     display: flex;
     justify-content: center;
 }
 
 .BannerIntermedio img {
     width: 100%;
-    height: auto; 
-    border-radius: 8px; 
+    height: auto;
+    border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease;
 }
@@ -352,10 +368,10 @@ body {
 
 .BotonTarjetas {
     display: flex;
-    justify-content: center; 
-    gap: 30px;               
-    margin-top: 20px;        
-    padding-bottom: 20px; 
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    padding-bottom: 20px;
 }
 
 .BotonTarjetas button {
@@ -367,7 +383,7 @@ body {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s ease; 
+    transition: background-color 0.3s ease;
 }
 
 .BotonTarjetas button:hover {
@@ -375,22 +391,22 @@ body {
 }
 
 .DerechosDeAutor {
-    width: 100%; 
+    width: 100%;
     background-color: #FFFFFF;
-    padding: 40px 0; 
+    padding: 40px 0;
     margin: 0 auto;
-    border-top: 2px solid #EAEAEA; 
+    border-top: 2px solid #EAEAEA;
 }
 
 .DerechosDeAutor p, .DerechosDeAutor ul, .DerechosDeAutor a {
     max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 20px; 
+    padding-left: 20px;
     text-align: left;
-    text-decoration: none; 
+    text-decoration: none;
     color: #333333;
-    transition: all 0.3s ease; 
+    transition: all 0.3s ease;
     position: relative;
 }
 
@@ -400,11 +416,11 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); 
-    display: none; 
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
     justify-content: center;
     align-items: center;
-    z-index: 9999; 
+    z-index: 9999;
 }
 
 .Modal-Contenido {
@@ -428,7 +444,7 @@ body {
     position: absolute;
     top: -15px;
     right: -15px;
-    background-color: #D4AF37; 
+    background-color: #D4AF37;
     color: white;
     border: none;
     border-radius: 50%;
@@ -445,9 +461,8 @@ body {
 }
 
 /* Numerito */
-
-.numerito{
-    margin-left: 7px !important; 
+.numerito {
+    margin-left: 7px !important;
     background-color: #1A3636 !important;
 }
 
@@ -458,4 +473,110 @@ body {
     color: #1A3636;
     font-weight: bold;
     font-size: 0.95rem;
+}
+
+/* =======================================================
+   6. RESPONSIVE PARA CELULARES Y TABLETAS (<= 768px)
+   ======================================================= */
+@media (max-width: 768px) {
+    .FilaSuperior {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 12px 15px;
+        gap: 12px;
+    }
+
+    .LogoYTitulo {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .LogoYTitulo a {
+        margin-right: 0 !important;
+        padding: 4px !important;
+    }
+
+    .logo {
+        width: 75px;
+    }
+
+    .BuscadorHeader {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .AccionesUsuario {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .BarraDeActividadesMargen a {
+        padding: 8px 12px;
+        font-size: 0.95rem;
+        white-space: normal;
+    }
+
+    .BarraDeActividades {
+        width: 100%;
+        padding: 8px 10px;
+        gap: 4px;
+        justify-content: center;
+    }
+
+    .ContenedorTarjetas, .carousel, .fila-libros {
+        width: 100%;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .TarjetaLibro {
+        width: calc(50% - 6px) !important;
+        min-width: 0 !important;
+        max-width: calc(50% - 6px) !important;
+        flex: 0 0 calc(50% - 6px) !important;
+        padding: 10px;
+    }
+
+    .TarjetaLibro img, .Oferta-Img, .producto-img {
+        height: 185px !important;
+    }
+
+    .GridOfertas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .TituloOfertas {
+        font-size: 1.4rem;
+    }
+
+    .ContenedorOfertas {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .BannerIntermedio {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .Modal-Contenido {
+        width: 92%;
+        padding: 14px;
+    }
+
+    table[width="750"] {
+        width: 100% !important;
+    }
+
+    table[width="750"] tr,
+    table[width="750"] td {
+        display: block;
+        width: 100% !important;
+        text-align: center;
+    }
 }
