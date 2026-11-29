@@ -564,3 +564,78 @@ table a {
         display: none !important;
     }
 }
+
+@media (max-width: 768px) {
+    /* Centrar logo + nombre manteniendo ☰ a la izquierda */
+    .FilaSuperior {
+        position: relative !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        padding: 10px 12px !important;
+    }
+
+    .BtnHamburguesaQuimera {
+        position: relative !important;
+        z-index: 3 !important;
+    }
+
+    .LogoYTitulo {
+        position: absolute !important;
+        left: 50% !important;
+        top: 10px !important;
+        transform: translateX(-50%) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        width: auto !important;
+        max-width: calc(100% - 90px) !important;
+    }
+
+    .BuscadorHeader {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        order: 3 !important;
+        margin-top: 12px !important;
+    }
+
+    /* Banner más alto extendiéndose hacia "Nos apasiona" en Somos */
+    .LibreriaIMG {
+        height: auto !important;
+        min-height: 440px !important;
+        background-size: cover !important;
+        background-position: center !important;
+        animation: none !important;
+    }
+
+    .EncuentraLibro {
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        min-height: 290px !important;
+        padding: 95px 16px 65px 16px !important;
+        background: linear-gradient(
+            90deg,
+            rgba(252, 252, 252, 0.08) 0%,
+            rgba(252, 252, 252, 0.56) 50%,
+            rgba(252, 252, 252, 0.08) 100%
+        ) !important;
+    }
+
+    .TituloBanner {
+        color: #1A3636 !important;
+        font-size: 1.55rem !important;
+        margin: 0 !important;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .quienes-somos {
+        margin-top: -45px !important;
+        padding-top: 55px !important;
+    }
+}
