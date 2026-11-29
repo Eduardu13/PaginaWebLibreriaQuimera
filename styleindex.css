@@ -562,3 +562,87 @@ table a {
     list-style-type: none;
     color: #484f34;
 }
+
+@media (max-width: 768px) {
+    /* Fila 1: Logo + título centrados | Fila 2: [☰] a la izquierda + [Buscador] a su lado */
+    .FilaSuperior {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        row-gap: 12px !important;
+        column-gap: 8px !important;
+        padding: 12px 14px !important;
+    }
+
+    .LogoYTitulo {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        order: 1 !important;
+    }
+
+    .BtnHamburguesaQuimera {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        order: 2 !important;
+        position: relative !important;
+        z-index: 3 !important;
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 6px;
+        margin: 0 !important;
+    }
+
+    .BuscadorHeader {
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        order: 3 !important;
+        margin: 0 !important;
+    }
+
+    .BuscadorHeader form {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .BuscadorHeader input[type="search"] {
+        flex: 1 1 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Separación clara entre "ENCUENTRA TU PRÓXIMA HISTORIA" y "Somos" */
+    .LibreriaIMG {
+        margin-bottom: 24px !important;
+    }
+
+    .quienes-somos {
+        margin-top: 20px !important;
+        padding-top: 44px !important;
+    }
+}
