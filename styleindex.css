@@ -228,15 +228,14 @@
         display: none !important;
     }
 
-    /* Botón ☰ a la izquierda, logo + nombre al lado, buscador abajo */
+    /* Botón ☰ a la izquierda, logo + nombre centrados, buscador separado abajo */
     .FilaSuperior {
+        position: relative !important;
         display: flex !important;
-        flex-direction: row !important;
         flex-wrap: wrap !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        gap: 8px !important;
-        padding: 10px 12px !important;
+        padding: 12px 14px 10px 14px !important;
     }
 
     .BtnHamburguesaQuimera {
@@ -244,6 +243,8 @@
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
+        position: relative !important;
+        z-index: 3 !important;
         background: transparent;
         border: none;
         color: #ffffff;
@@ -251,24 +252,36 @@
         line-height: 1;
         cursor: pointer;
         padding: 4px 6px;
+        margin-right: 6px !important;
     }
 
     .LogoYTitulo {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
         display: flex !important;
-        align-items: center;
-        gap: 8px;
-        flex: 1 1 auto;
-        min-width: 0;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        flex: 1 1 auto !important;
+        margin-right: 36px !important;
+        text-align: left !important;
+    }
+
+    .LogoYTitulo h3 {
+        margin: 0 !important;
+        line-height: 1.15 !important;
     }
 
     .BuscadorHeader {
         flex: 0 0 100% !important;
         width: 100% !important;
-        order: 3;
-        margin-top: 6px;
+        order: 3 !important;
+        margin-top: 16px !important;
     }
 
-    /* Fondo oscuro suave solo detrás del menú (tocarlo cierra el menú) */
+    /* Fondo oscuro suave solo detrás del menú */
     .OverlayMenuQuimera {
         display: none;
     }
@@ -441,39 +454,53 @@
         border-radius: 4px;
     }
 
-    /* Banner y título en móvil */
+    /* Banner y título en móvil sin invadir "Somos" */
     .LibreriaIMG {
-        height: auto;
-        min-height: 300px;
-        background-size: cover;
-        background-position: center;
-        animation: none;
+        position: relative !important;
+        height: auto !important;
+        min-height: 340px !important;
+        background-size: cover !important;
+        background-position: center !important;
+        animation: none !important;
+        overflow: hidden !important;
     }
 
     .EncuentraLibro {
-        position: relative;
-        top: auto;
-        bottom: auto;
-        left: auto;
-        transform: none;
-        padding: 28px 16px;
-        background: rgba(252, 252, 252, 0.92);
+        position: relative !important;
+        top: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        min-height: 220px !important;
+        padding: 56px 16px 56px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: linear-gradient(
+            90deg,
+            rgba(252, 252, 252, 0.14) 0%,
+            rgba(252, 252, 252, 0.72) 50%,
+            rgba(252, 252, 252, 0.14) 100%
+        ) !important;
     }
 
     .TituloBanner {
-        font-size: 1.5rem;
-        margin-bottom: 14px;
+        color: #1A3636 !important;
+        font-size: 1.55rem !important;
+        margin: 0 !important;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9) !important;
     }
 
     .quienes-somos {
         flex-direction: column;
         align-items: center;
         gap: 24px;
-        padding: 36px 16px;
-        margin-top: 0;
+        padding: 40px 16px 36px 16px !important;
+        margin-top: 0 !important;
     }
 
-    /* 2 fichas por fila en los carruseles */
+    /* Solo 2 fichas visibles en una sola fila en los carruseles */
     .VentanaCarrusel {
         overflow: hidden !important;
         padding: 0 8px !important;
@@ -483,8 +510,10 @@
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
+        align-items: stretch !important;
         gap: 12px !important;
         width: 100% !important;
+        transform: none !important;
     }
 
     .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {
@@ -492,6 +521,10 @@
         min-width: calc(50% - 6px) !important;
         max-width: calc(50% - 6px) !important;
         margin: 0 !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro.oculta-movil {
+        display: none !important;
     }
 }
 
@@ -525,117 +558,4 @@ table a {
     text-decoration: none;
     list-style-type: none;
     color: #484f34;
-}
-
-
-@media (max-width: 768px) {
-    .LibreriaIMG {
-        min-height: 230px;
-    }
-
-    .EncuentraLibro {
-        padding: 72px 16px 24px 16px !important;
-    }
-
-    /* Solo 2 fichas visibles en una sola fila */
-    .VentanaCarrusel {
-        overflow: hidden !important;
-        padding: 0 8px !important;
-    }
-
-    .VentanaCarrusel .ContenedorTarjetas {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: stretch !important;
-        gap: 12px !important;
-        width: 100% !important;
-        transform: none !important;
-    }
-
-    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {
-        flex: 0 0 calc(50% - 6px) !important;
-        min-width: calc(50% - 6px) !important;
-        max-width: calc(50% - 6px) !important;
-        margin: 0 !important;
-    }
-
-    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro.oculta-movil {
-        display: none !important;
-    }
-}
-
-@media (max-width: 768px) {
-    /* Centrar logo + nombre manteniendo ☰ a la izquierda */
-    .FilaSuperior {
-        position: relative !important;
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        padding: 10px 12px !important;
-    }
-
-    .BtnHamburguesaQuimera {
-        position: relative !important;
-        z-index: 3 !important;
-    }
-
-    .LogoYTitulo {
-        position: absolute !important;
-        left: 50% !important;
-        top: 10px !important;
-        transform: translateX(-50%) !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 8px !important;
-        margin: 0 !important;
-        width: auto !important;
-        max-width: calc(100% - 90px) !important;
-    }
-
-    .BuscadorHeader {
-        flex: 0 0 100% !important;
-        width: 100% !important;
-        order: 3 !important;
-        margin-top: 12px !important;
-    }
-
-    /* Banner más alto extendiéndose hacia "Nos apasiona" en Somos */
-    .LibreriaIMG {
-        height: auto !important;
-        min-height: 440px !important;
-        background-size: cover !important;
-        background-position: center !important;
-        animation: none !important;
-    }
-
-    .EncuentraLibro {
-        position: relative !important;
-        top: auto !important;
-        bottom: auto !important;
-        left: auto !important;
-        transform: none !important;
-        min-height: 290px !important;
-        padding: 95px 16px 65px 16px !important;
-        background: linear-gradient(
-            90deg,
-            rgba(252, 252, 252, 0.08) 0%,
-            rgba(252, 252, 252, 0.56) 50%,
-            rgba(252, 252, 252, 0.08) 100%
-        ) !important;
-    }
-
-    .TituloBanner {
-        color: #1A3636 !important;
-        font-size: 1.55rem !important;
-        margin: 0 !important;
-        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85) !important;
-    }
-
-    .quienes-somos {
-        margin-top: -45px !important;
-        padding-top: 55px !important;
-    }
 }
