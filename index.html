@@ -181,6 +181,8 @@
     <script src="scriptBarRebelde.js"></script>
 
     <script>
+    const CACHE_BANNER_POPUP_KEY = "quimera_cache_banner_popup";
+
     document.addEventListener("DOMContentLoaded", () => {
         const modal = document.getElementById("ModalOferta");
         const botonCerrar = document.getElementById("CerrarModal");
@@ -201,49 +203,76 @@
             return;
         }
 
-        sessionStorage.setItem("popupMostrado", "true");
-        modal.style.display = "flex";
+        function aplicarConfigPopup(data) {
+            if (!data) return;
+
+            if (data.activo === false) {
+                modal.style.display = "none";
+                return;
+            }
+
+            if (imgBanner && data.imagenUrl) {
+                imgBanner.onerror = () => {
+                    modal.style.display = "none";
+                };
+                imgBanner.src = data.imagenUrl;
+            }
+
+            if (linkBanner && data.enlaceUrl) {
+                linkBanner.href = data.enlaceUrl;
+            }
+
+            if (imgBanner && imgBanner.src) {
+                modal.style.display = "flex";
+            }
+        }
+
+        let popupInicial = null;
+        try {
+            const raw = localStorage.getItem(CACHE_BANNER_POPUP_KEY);
+            if (raw) popupInicial = JSON.parse(raw);
+        } catch {}
+
+        if (popupInicial) {
+            aplicarConfigPopup(popupInicial);
+            if (popupInicial.activo === false) return;
+        } else {
+            sessionStorage.setItem("popupMostrado", "true");
+            modal.style.display = "flex";
+        }
 
         fetch("https://apilibreriaquimera.onrender.com/api/banner-popup")
             .then(resp => (resp.ok ? resp.json() : null))
             .then(data => {
                 if (!data) return;
 
-                if (!data.activo || !data.imagenUrl) {
-                    if (!imgBanner || !imgBanner.src) {
-                        modal.style.display = "none";
-                    }
-                    return;
-                }
+                try {
+                    localStorage.setItem(CACHE_BANNER_POPUP_KEY, JSON.stringify(data));
+                } catch {}
 
-                if (imgBanner) {
-                    imgBanner.onerror = () => {
-                        modal.style.display = "none";
-                    };
-                    imgBanner.src = data.imagenUrl;
-                }
-
-                if (linkBanner && data.enlaceUrl) {
-                    linkBanner.href = data.enlaceUrl;
-                }
+                sessionStorage.setItem("popupMostrado", "true");
+                aplicarConfigPopup(data);
             })
-            .catch(err => console.warn("Usando popup inicial sin esperar API:", err));
+            .catch(err => console.warn("Usando popup inicial/caché sin esperar API:", err));
     });
     </script>
 
     <script>
+    const CACHE_BANNERS_INTERMEDIOS_KEY = "quimera_cache_banners_intermedios";
+
+    const BannersIntermediosBase = [
+        { claveBanner: "contacto", activo: true, imagenUrl: "banner-contacto.jpg", enlaceUrl: "contacto.html" },
+        { claveBanner: "ofertas", activo: true, imagenUrl: "banner-ofertas.png", enlaceUrl: "ofertas.html" }
+    ];
+
     document.addEventListener("DOMContentLoaded", async () => {
-        try {
-            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/banners-intermedios");
-            if (!resp.ok) return;
+        const mapaContenedores = {
+            contacto: document.getElementById("bannerIntermedioContacto"),
+            ofertas: document.getElementById("bannerIntermedioOfertas")
+        };
 
-            const banners = await resp.json();
+        function renderizarBannersIntermedios(banners) {
             if (!Array.isArray(banners)) return;
-
-            const mapaContenedores = {
-                contacto: document.getElementById("bannerIntermedioContacto"),
-                ofertas: document.getElementById("bannerIntermedioOfertas")
-            };
 
             banners.forEach(b => {
                 const contenedor = mapaContenedores[b.claveBanner];
@@ -268,6 +297,33 @@
                 }
                 contenedor.style.display = "";
             });
+        }
+
+        let bannersIniciales = BannersIntermediosBase;
+        try {
+            const cacheRaw = localStorage.getItem(CACHE_BANNERS_INTERMEDIOS_KEY);
+            if (cacheRaw) {
+                const parsed = JSON.parse(cacheRaw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    bannersIniciales = parsed;
+                }
+            }
+        } catch {}
+
+        renderizarBannersIntermedios(bannersIniciales);
+
+        try {
+            const resp = await fetch("https://apilibreriaquimera.onrender.com/api/banners-intermedios");
+            if (!resp.ok) return;
+
+            const banners = await resp.json();
+            if (!Array.isArray(banners)) return;
+
+            try {
+                localStorage.setItem(CACHE_BANNERS_INTERMEDIOS_KEY, JSON.stringify(banners));
+            } catch {}
+
+            renderizarBannersIntermedios(banners);
         } catch (err) {
             console.error("Error cargando banners intermedios:", err);
         }

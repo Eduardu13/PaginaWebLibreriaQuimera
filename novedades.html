@@ -114,31 +114,33 @@
 
     const NovedadesDestacadasBase = [
         {
+            idLibro: "libro-25",
+            titulo: "Hunter x Hunter, Vol. 1 Volumen 1: El día de la partida",
+            autor: "Yoshihiro Togashi",
+            imagen: "./img/libro25.jpg",
+            precio: 156,
+            precioOferta: 140.4,
+            descuento: 10,
+            etiqueta: "Recién llegado",
+            descripcion: "El primer volumen de Hunter × Hunter (Publicado originalmente en 1998 por Yoshihiro Togashi.) sigue a Gon Freecss , un joven de la Isla Ballena que decide convertirse en un Cazador para encontrar a su padre desaparecido, Ging."
+        },
+        {
             idLibro: "libroClasico-01",
             titulo: "Don Quijote de la Mancha",
             autor: "Miguel de Cervantes",
             imagen: "./img/libro1.png",
-            precio: 349,
+            precio: 359,
             etiqueta: "Muy intersante",
-            descripcion: "Don Quijote de la Mancha ,escrita por Miguel de Cervantes"
-        },
-        {
-            idLibro: "libro-25",
-            titulo: "Hunter x Hunter, Vol. 1",
-            autor: "Volumen 1: El día de la partida",
-            imagen: "./img/libro25.jpg",
-            precio: 156,
-            etiqueta: "Recién llegado",
-            descripcion: "El primer volumen de Hunter × Hunter"
+            descripcion: "Don Quijote de la Mancha ,escrita por Miguel de Cervantes y publicada en dos partes (1605 y 1615), narra las aventuras de Alonso Quijano"
         }
     ];
 
     const MasBuscadosQuincenaBase = [
-        { idLibro: "libroClasico-18", titulo: "El Alquimista", autor: "Paulo Coelho", imagen: "./img/libro18.jpg", precio: 199 },
-        { idLibro: "libroNovelas-18", titulo: "La Metafísica de los Tubos", autor: "Amélie Nothomb", imagen: "./img/libro98.jpg", precio: 149 },
-        { idLibro: "libroCienciaFiccion-15", titulo: "El Marciano", autor: "Andy Weir", imagen: "./img/libro75.jpg", precio: 479 },
+        { idLibro: "libroRomance-01", titulo: "Besos de Canelo y Hielo", autor: "Estela Bescós", imagen: "./img/libro21.jpg", precio: 349 },
         { idLibro: "libroFantasia-02", titulo: "Una corte de niebla y furia", autor: "Sarah J. Maas", imagen: "./img/libro42.jpg", precio: 298 },
-        { idLibro: "libroRomance-01", titulo: "Besos de Canelo y Hielo", autor: "Estela Bescós", imagen: "./img/libro21.jpg", precio: 349 }
+        { idLibro: "libroCienciaFiccion-15", titulo: "El Marciano", autor: "Andy Weir", imagen: "./img/libro75.jpg", precio: 479 },
+        { idLibro: "libroNovelas-18", titulo: "La Metafísica de los Tubos", autor: "Amélie Nothomb", imagen: "./img/libro98.jpg", precio: 149 },
+        { idLibro: "libroClasico-18", titulo: "El Alquimista", autor: "Paulo Coelho", imagen: "./img/libro18.jpg", precio: 199 }
     ];
 
     document.addEventListener("DOMContentLoaded", async () => {
@@ -270,7 +272,12 @@
                         const etiqueta = (item.etiqueta || "").trim();
                         const descripcion = (item.descripcion || "").trim();
                         const precioNormal = Number(item.precio || 0);
-                        const oferta = calcularOfertaItem(precioNormal, mapaOfertas.get(String(item.idLibro)));
+                        const ofertaItem = mapaOfertas.get(String(item.idLibro)) || (
+                            item.precioOferta != null || item.descuento != null
+                                ? { precioOferta: item.precioOferta, descuento: item.descuento, seccion: "ofertas" }
+                                : null
+                        );
+                        const oferta = calcularOfertaItem(precioNormal, ofertaItem);
                         const precioFinal = oferta.precioFinal;
 
                         precargarPortada(item.imagen);
