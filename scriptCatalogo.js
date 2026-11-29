@@ -5031,19 +5031,20 @@ function asignarEventosCategorias() {
             e.currentTarget.classList.add("active");
 
             if (e.currentTarget.id !== "todos") {
-                const idSeleccionado = e.currentTarget.id;
+                const idSeleccionado = normalizarIdCategoria(e.currentTarget.id);
                 const productosBoton = LibrosArray.filter(
-                    producto => producto.categoria.id === idSeleccionado
+                    producto => normalizarIdCategoria(producto.categoria?.id || producto.categoria?.nombre) === idSeleccionado
                 );
                 const libroCategoria = LibrosArray.find(
-                    producto => producto.categoria.id === idSeleccionado
+                    producto => normalizarIdCategoria(producto.categoria?.id || producto.categoria?.nombre) === idSeleccionado
                 );
 
                 if (tituloPrincipal) {
                     tituloPrincipal.innerText =
-                        libroCategoria?.categoria?.nombre ||
                         e.currentTarget.dataset.nombre ||
-                        e.currentTarget.innerText.trim();
+                        e.currentTarget.innerText.trim() ||
+                        libroCategoria?.categoria?.nombre ||
+                        "Catálogo";
                 }
 
                 cargarLibros(productosBoton);
@@ -5057,29 +5058,32 @@ function asignarEventosCategorias() {
     });
 }
 
-function obtenerCategoriasDesdeArreglo(listaLibros) {
-    return [...new Set(
-        (Array.isArray(listaLibros) ? listaLibros : [])
-            .map(l => l.categoria?.nombre || l.categoria || "")
-            .map(n => String(n).trim())
-            .filter(Boolean)
-    )];
-}
-
 function pintarCategoriasEnMenu(categorias) {
     const menuUl = document.querySelector("aside nav ul.menu");
     if (!menuUl) return;
 
     menuUl.querySelectorAll("li.categoria-dinamica").forEach(li => li.remove());
 
-    const categoriasUnicas = [...new Set((categorias || []).map(c => String(c).trim()).filter(Boolean))];
+    const categoriasLimpias = [];
+    const idsVistos = new Set();
+
+    (Array.isArray(categorias) ? categorias : []).forEach(cat => {
+        const nombreCat = String(cat || "").trim();
+        if (!nombreCat) return;
+
+        const idCat = normalizarIdCategoria(nombreCat);
+        if (!idCat || idsVistos.has(idCat)) return;
+
+        idsVistos.add(idCat);
+        categoriasLimpias.push({ nombre: nombreCat, id: idCat });
+    });
+
     const liCarrito = menuUl.querySelector("li:has(.boton-carrito)") || menuUl.lastElementChild;
 
-    categoriasUnicas.forEach(nombreCat => {
-        const idCat = normalizarIdCategoria(nombreCat);
+    categoriasLimpias.forEach(({ nombre, id }) => {
         const li = document.createElement("li");
         li.className = "categoria-dinamica";
-        li.innerHTML = `<button id="${idCat}" data-nombre="${nombreCat}" class="boton-menu boton-categoria">${nombreCat}</button>`;
+        li.innerHTML = `<button id="${id}" data-nombre="${nombre}" class="boton-menu boton-categoria">${nombre}</button>`;
         menuUl.insertBefore(li, liCarrito);
     });
 
@@ -5090,17 +5094,12 @@ async function cargarCategoriasMenu() {
     const menuUl = document.querySelector("aside nav ul.menu");
     if (!menuUl) return;
 
-    // 1. Pintar de inmediato categorías base o las que existan en LibrosArray
-    const categoriasLocales = obtenerCategoriasDesdeArreglo(LibrosArray);
-    const categoriasIniciales = CategoriasBase.length > 0
-        ? [...new Set([...CategoriasBase, ...categoriasLocales])]
-        : categoriasLocales;
-
-    if (categoriasIniciales.length > 0) {
-        pintarCategoriasEnMenu(categoriasIniciales);
+    // 1. Pintar de inmediato solo CategoriasBase (sin duplicados)
+    if (Array.isArray(CategoriasBase) && CategoriasBase.length > 0) {
+        pintarCategoriasEnMenu(CategoriasBase);
     }
 
-    // 2. Actualizar en segundo plano con la API
+    // 2. Actualizar en segundo plano cuando responda la API
     try {
         const resp = await fetch(`${API_URL}/api/admin/categorias`);
         if (!resp.ok) return;
