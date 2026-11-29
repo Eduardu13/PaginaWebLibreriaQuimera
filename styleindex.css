@@ -5,43 +5,48 @@
 /* --- BANNER ANIMADO PRINCIPAL --- */
 
 .LibreriaIMG {
-    background-image: url('Libros2.jpg'); 
-    height: 80vh; 
-    background-size: auto 80vh; 
-    background-repeat: repeat-x; 
+    background-image: url('Libros2.jpg');
+    min-height: 460px;
+    height: 80vh;
+    background-size: auto 100%;
+    background-repeat: repeat-x;
+    background-position: center center;
     animation: moverFondo 100s linear infinite;
-    position: relative; 
+    position: relative;
+    overflow: hidden;
 }
 
 @keyframes moverFondo {
     0% { background-position: 0 0; }
-    100% { background-position: -2000px; }
+    100% { background-position: -2000px 0; }
 }
 
 .EncuentraLibro {
-    background: linear-gradient(90deg, transparent 0%, rgba(252, 252, 252, 0.95) 45%, rgba(252, 252, 252, 0.95) 55%, transparent 100%);
-    width: 100%; 
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(252, 252, 252, 0.95) 45%,
+        rgba(252, 252, 252, 0.95) 55%,
+        transparent 100%
+    );
+    width: 100%;
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-
-    transform: translateX(-50%); /* Lo centra perfectamente */
-
-    padding: 300px 40px 0 40px; 
+    inset: 0;
+    padding: 240px 24px 24px 24px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
-    align-items: center; 
-    text-align: center; 
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
 }
 
 .TituloBanner {
-    color: #1A3636; 
+    color: #1A3636;
     font-size: 2.5rem;
-    margin-bottom: 30px;
-    text-shadow: none; 
+    margin: 0 0 20px 0;
+    text-shadow: none;
 }
 
 /* --- BUSCADOR DEL BANNER --- */
@@ -56,7 +61,7 @@
 .Buscador input[type="search"] {
     padding: 12px 20px;
     width: 60%;
-    border: 2px solid #D4AF37; 
+    border: 2px solid #D4AF37;
     border-radius: 5px;
     font-size: 1rem;
     outline: none;
@@ -66,14 +71,13 @@
 
 .Buscador input[type="submit"] {
     padding: 12px 30px;
-    background-color: #D4AF37; 
+    background-color: #D4AF37;
     color: white;
     border: none;
     border-radius: 5px;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
-   
     text-transform: uppercase;
     transition: background-color 0.3s ease;
 }
@@ -85,45 +89,43 @@
 /* SECCION DE QUIENES SOMOS */
 
 .quienes-somos {
-  background-color: #e4edd0;
-  display: flex;
-  justify-content: center;
-  gap: 50px;
-  padding: 60px 20px;
-  text-align: center;
-  font-family: sans-serif;
-
-  margin-top: 150px;
+    background-color: #e4edd0;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: sans-serif;
+    margin-top: 0;
 }
 
-.quienes-somos .icono-camion-envio{
+.quienes-somos .icono-camion-envio {
     font-size: 2.5rem;
-    color: #1f3845; 
-    margin-bottom: 25px;
     color: #555555;
+    margin-bottom: 25px;
 }
 
 .somos {
-  max-width: 300px;
+    max-width: 300px;
 }
 
 .somos img {
-  width: 55px;
-  height: auto;
-  margin-bottom: 15px;
+    width: 55px;
+    height: auto;
+    margin-bottom: 15px;
 }
 
 .somos h2 {
-  font-size: 26px;
-  color: #4a5559;
-  margin: 0 0 12px 0; 
+    font-size: 26px;
+    color: #4a5559;
+    margin: 0 0 12px 0;
 }
 
 .somos p {
-  font-size: 14.5px;
-  color: #555555;
-  line-height: 1.5;
-  margin: 0;
+    font-size: 14.5px;
+    color: #555555;
+    line-height: 1.5;
+    margin: 0;
 }
 
 /* SECCIÓN DE ANUNCIO DE ENVÍO */
@@ -135,9 +137,8 @@
     padding: 20px;
     font-family: 'Marcellus', serif;
     box-sizing: border-box;
-    background-color: white; 
-    border-radius: 10px; 
-
+    background-color: white;
+    border-radius: 10px;
     margin-top: -50px;
 }
 
@@ -152,7 +153,7 @@
 
 .BloqueEnvioGratis .icono-camion-envio {
     font-size: 2.5rem;
-    color: #1f3845; 
+    color: #1f3845;
 }
 
 .TextoEnvioGratis h2 {
@@ -163,7 +164,7 @@
 }
 
 .TextoEnvioGratis .ResalteWebQuimera {
-    color: #1f3845; 
+    color: #1f3845;
     font-weight: bold;
 }
 
@@ -171,7 +172,7 @@
     margin: 3px 0 0 0 !important;
     font-size: 0.85rem;
     color: #666666 !important;
-    text-shadow: none !important; 
+    text-shadow: none !important;
 }
 
 /* --- CARRUSEL COMPACTO DE 5 TARJETAS --- */
@@ -206,17 +207,68 @@
     }
 }
 
-@media (max-width: 560px) {
+/* En celular: 2 fichas por fila como en Ofertas */
+@media (max-width: 768px) {
+    .LibreriaIMG {
+        min-height: 340px;
+        height: 55vh;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+        animation: none;
+    }
+
+    .EncuentraLibro {
+        padding: 130px 16px 16px 16px;
+        background: rgba(252, 252, 252, 0.78);
+    }
+
+    .TituloBanner {
+        font-size: 1.75rem;
+        margin-bottom: 12px;
+    }
+
+    .quienes-somos {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 36px 16px;
+    }
+
+    .VentanaCarrusel {
+        overflow-x: hidden !important;
+        padding: 0 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        flex-direction: unset !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+        padding: 8px 0 !important;
+        box-sizing: border-box !important;
+    }
+
     .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {
-        flex: 0 0 80% !important;
-        min-width: 80% !important;
-        max-width: 80% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 8px !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro img {
+        height: 155px !important;
     }
 }
 
-/* Pie de pagina*/
+/* Pie de pagina */
 .pie-pagina {
-    background-color: #f5f3ec; 
+    background-color: #f5f3ec;
     padding: 40px 0;
     font-family: Arial;
 }
@@ -234,12 +286,12 @@
 .derechos {
     border-top: 1px solid #dcdad4;
     padding-top: 20px;
-    margin-top: 30px; 
+    margin-top: 30px;
     font-size: 12px;
     color: #666;
 }
 
-table a{
+table a {
     text-decoration: none;
     list-style-type: none;
     color: #484f34;

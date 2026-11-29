@@ -743,3 +743,173 @@ html, body {
         text-align: center;
     }
 }
+
+/* =======================================================
+   REGLAS FINALES MÓVIL (<= 768px) - PRIORIDAD ALTA
+   ======================================================= */
+@media (max-width: 768px) {
+    /* 1. Recomendaciones, Novedades y Lo más vendido: 2 fichas como en Ofertas */
+    .VentanaCarrusel {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding: 0 8px !important;
+    }
+
+    #banner-recomendaciones,
+    #banner-novedades,
+    #banner-ofertas,
+    .ContenedorTarjetas {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px 4px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    #banner-recomendaciones .TarjetaLibro,
+    #banner-novedades .TarjetaLibro,
+    #banner-ofertas .TarjetaLibro,
+    .ContenedorTarjetas .TarjetaLibro {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+        padding: 8px !important;
+    }
+
+    .TarjetaLibro img {
+        width: 100% !important;
+        height: 155px !important;
+    }
+
+    .TarjetaLibro h3,
+    .TarjetaLibro h4 {
+        font-size: 0.9rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .TarjetaLibro p {
+        font-size: 0.78rem !important;
+    }
+
+    .TarjetaLibro .precio-libro {
+        font-size: 0.95rem !important;
+        margin: 6px 0 10px 0 !important;
+    }
+
+    .TarjetaLibro .producto-agregar {
+        padding: 0.45rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* 2. Catálogo: categorías pegadas a la izquierda y 2 fichas de libros */
+    .contenedor-catalogo,
+    .catalogo-contenedor,
+    .catalogo-main,
+    .wrapper,
+    main {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    aside,
+    .barra-lateral,
+    .menu-lateral,
+    .categorias-sidebar {
+        width: 105px !important;
+        min-width: 105px !important;
+        max-width: 105px !important;
+        flex: 0 0 105px !important;
+        padding: 12px 6px !important;
+        margin-left: 0 !important;
+    }
+
+    aside a,
+    aside button,
+    aside li {
+        font-size: 0.82rem !important;
+        padding: 6px 4px !important;
+        word-break: break-word;
+    }
+
+    #contenedor-productos,
+    .contenedor-productos,
+    .grid-productos,
+    .productos-grid {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        padding: 10px 8px !important;
+        width: auto !important;
+    }
+
+    #contenedor-productos .producto,
+    .contenedor-productos .producto,
+    .grid-productos .producto,
+    .productos-grid .producto {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: none !important;
+        padding: 8px !important;
+    }
+
+    #contenedor-productos .producto img,
+    .contenedor-productos .producto img,
+    .grid-productos .producto img,
+    .productos-grid .producto img {
+        height: 140px !important;
+    }
+
+    #contenedor-productos .producto h3,
+    #contenedor-productos .producto h4,
+    .contenedor-productos .producto h3,
+    .contenedor-productos .producto h4 {
+        font-size: 0.85rem !important;
+    }
+
+    /* 3. Carrito: desplazamiento horizontal para ver todo sin cortes */
+    .contenedor-carrito,
+    .carrito-contenedor,
+    .carrito-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 12px 8px !important;
+    }
+
+    .carrito-productos,
+    .lista-carrito,
+    .tabla-carrito-scroll {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 8px;
+    }
+
+    .carrito-producto,
+    .item-carrito {
+        min-width: 430px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+    }
+
+    .carrito-acciones {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+}
