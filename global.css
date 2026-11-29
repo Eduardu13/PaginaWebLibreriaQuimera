@@ -479,6 +479,7 @@ html, body {
    6. RESPONSIVE PARA CELULARES Y TABLETAS (<= 768px)
    ======================================================= */
 @media (max-width: 768px) {
+    /* Header y navegación */
     .FilaSuperior {
         flex-direction: column;
         align-items: stretch;
@@ -527,27 +528,63 @@ html, body {
         justify-content: center;
     }
 
+    /* Sección Somos / Catálogo / Envíos */
+    .quienes-somos {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 24px !important;
+        padding: 24px 16px !important;
+    }
+
+    .quienes-somos .somos,
+    .somos {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 8px !important;
+        text-align: center !important;
+    }
+
+    .quienes-somos p,
+    .somos p {
+        max-width: 100% !important;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+
+    /* Carruseles y tarjetas de libros del index */
+    .VentanaCarrusel {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding: 0 12px !important;
+    }
+
     .ContenedorTarjetas, .carousel, .fila-libros {
-        width: 100%;
-        padding: 10px;
-        gap: 12px;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px 0 !important;
+        gap: 12px !important;
+        justify-content: center !important;
     }
 
     .TarjetaLibro {
-        width: calc(50% - 6px) !important;
+        width: 100% !important;
         min-width: 0 !important;
-        max-width: calc(50% - 6px) !important;
-        flex: 0 0 calc(50% - 6px) !important;
-        padding: 10px;
+        max-width: 260px !important;
+        flex: 0 0 auto !important;
+        margin: 0 auto !important;
+        padding: 12px !important;
     }
 
     .TarjetaLibro img, .Oferta-Img, .producto-img {
-        height: 185px !important;
+        height: 200px !important;
     }
 
+    /* Ofertas */
     .GridOfertas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
     }
 
     .TituloOfertas {
@@ -559,6 +596,132 @@ html, body {
         margin: 20px auto;
     }
 
+    /* Lanzamientos de la Semana en novedades.html */
+    .carrusel-lanzamientos-contenedor {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 10px !important;
+    }
+
+    .tarjeta-destacada-horizontal,
+    .bloque-destacado {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 14px !important;
+        gap: 14px !important;
+    }
+
+    .contenedor-foto-destacada,
+    .contenedor-foto-destacada img {
+        width: 100% !important;
+        max-width: 210px !important;
+        height: auto !important;
+        margin: 0 auto !important;
+    }
+
+    .detalles-grandes {
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: left !important;
+    }
+
+    /* Catálogo */
+    .catalogo-main,
+    .contenedor-catalogo,
+    .wrapper,
+    main {
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px !important;
+    }
+
+    .barra-lateral,
+    .menu-generos,
+    aside {
+        width: 100% !important;
+        max-width: 100% !important;
+        position: static !important;
+    }
+
+    #contenedor-productos,
+    .grid-catalogo,
+    .productos-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    #contenedor-productos .producto,
+    .grid-catalogo .producto,
+    .productos-grid .producto {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: none !important;
+    }
+
+    /* Contacto */
+    .contenedor-contacto,
+    .contacto-grid,
+    .seccion-contacto,
+    .contacto-contenido,
+    .fila-contacto {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 16px !important;
+        gap: 20px !important;
+    }
+
+    .contenedor-contacto > div,
+    .contacto-grid > div,
+    .seccion-contacto > div,
+    .contenedor-contacto form,
+    .contacto-grid form,
+    .seccion-contacto form,
+    .contenedor-contacto input,
+    .contenedor-contacto textarea,
+    .contenedor-contacto select,
+    .contenedor-contacto button {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Carrito */
+    .contenedor-carrito,
+    .carrito-productos,
+    .carrito-producto {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .carrito-producto {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 10px !important;
+    }
+
+    .carrito-producto img {
+        width: 65px !important;
+        height: 90px !important;
+        object-fit: cover !important;
+    }
+
+    .carrito-acciones {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    /* Banners, modales y footer */
     .BannerIntermedio {
         width: 95%;
         margin: 20px auto;
@@ -578,130 +741,5 @@ html, body {
         display: block;
         width: 100% !important;
         text-align: center;
-    }
-}
-
-/* =======================================================
-   AJUSTES PUNTUALES MÓVIL (<= 768px)
-   ======================================================= */
-@media (max-width: 768px) {
-    /* 1. Sección "Somos / Nuestros catálogo / Envíos" en columna */
-    .quienes-somos {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-        padding: 24px 16px;
-    }
-
-    .quienes-somos .somos,
-    .somos {
-        width: 100%;
-        max-width: 100%;
-        padding: 0 8px;
-        text-align: center;
-        box-sizing: border-box;
-    }
-
-    .quienes-somos p,
-    .somos p {
-        max-width: 100%;
-        overflow-wrap: break-word;
-        word-wrap: break-word;
-    }
-
-    /* 2. Tarjetas de libros en carruseles del index */
-    .VentanaCarrusel {
-        width: 100%;
-        overflow-x: hidden;
-        padding: 0 8px;
-        box-sizing: border-box;
-    }
-
-    .ContenedorTarjetas {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 10px 4px !important;
-        gap: 10px !important;
-        justify-content: center !important;
-        box-sizing: border-box;
-    }
-
-    .TarjetaLibro {
-        width: calc(50% - 8px) !important;
-        min-width: 0 !important;
-        max-width: calc(50% - 8px) !important;
-        flex: 0 0 calc(50% - 8px) !important;
-        padding: 10px !important;
-        box-sizing: border-box;
-    }
-
-    .TarjetaLibro img {
-        width: 100% !important;
-        height: 175px !important;
-        object-fit: cover !important;
-    }
-
-    /* 3. Lanzamientos de la Semana en novedades.html */
-    .carrusel-lanzamientos-contenedor {
-        width: 100%;
-        max-width: 100%;
-        padding: 0 10px;
-        box-sizing: border-box;
-    }
-
-    .tarjeta-destacada-horizontal,
-    .bloque-destacado {
-        width: 100% !important;
-        max-width: 100% !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        padding: 14px !important;
-        gap: 14px !important;
-        box-sizing: border-box;
-    }
-
-    .contenedor-foto-destacada,
-    .contenedor-foto-destacada img {
-        width: 100% !important;
-        max-width: 210px !important;
-        height: auto !important;
-        margin: 0 auto;
-    }
-
-    .detalles-grandes {
-        width: 100% !important;
-        max-width: 100% !important;
-        text-align: left;
-        box-sizing: border-box;
-    }
-
-    .detalles-grandes .producto-agregar {
-        width: 100% !important;
-        margin-top: 12px;
-    }
-
-    /* 4. Contacto en columna para que no se salga el formulario */
-    .contenedor-contacto,
-    .contacto-grid,
-    .seccion-contacto {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 16px !important;
-        gap: 20px !important;
-        box-sizing: border-box;
-    }
-
-    .contenedor-contacto > div,
-    .contacto-grid > div,
-    .seccion-contacto > div,
-    .contenedor-contacto form,
-    .contacto-grid form,
-    .seccion-contacto form {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box;
     }
 }
