@@ -1,6 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
     const filaSuperior = document.querySelector(".FilaSuperior");
     const buscadorHeader = document.querySelector(".BuscadorHeader");
+    const CORREO_ADMIN = "admin@quimera.com";
+
+    let sesionActiva = null;
+    try {
+        sesionActiva = JSON.parse(localStorage.getItem("usuarioQuimera") || "null");
+    } catch {}
+
+    const tieneSesion = Boolean(
+        sesionActiva && (sesionActiva.correo || sesionActiva.id || sesionActiva.id_usuario)
+    );
+    const destinoCuenta = !tieneSesion
+        ? "usuario.html"
+        : ((sesionActiva.correo || "").toLowerCase() === CORREO_ADMIN.toLowerCase()
+            ? "admin.html"
+            : "perfil.html");
 
     // 1. Crear botón hamburguesa a la izquierda del buscador si no existe
     let btnAbrir = document.getElementById("btnMenuMovil");
@@ -40,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <button type="button" id="btnCerrarMenuMovil" class="BtnCerrarDrawerQuimera" aria-label="Cerrar menú">✕</button>
             </div>
             <ul class="DrawerListaQuimera">
-                <li><a href="usuario.html"><i class="fa-solid fa-user"></i>&nbsp; Mi cuenta</a></li>
+                <li><a id="enlaceCuentaMovil" href="${destinoCuenta}"><i class="fa-solid fa-user"></i>&nbsp; ${tieneSesion ? "Mi perfil" : "Mi cuenta"}</a></li>
                 <li><a href="carrito.html"><i class="fa-solid fa-cart-arrow-down"></i>&nbsp; Carrito (<span id="numeritoMovil">0</span>)</a></li>
                 <li class="DrawerSeparadorQuimera"></li>
                 <li><a href="index.html">Inicio</a></li>
@@ -69,6 +84,14 @@ document.addEventListener("DOMContentLoaded", () => {
             </ul>
         `;
         document.body.appendChild(drawer);
+    } else {
+        const enlaceCuentaExistente = drawer.querySelector('a[href="usuario.html"], #enlaceCuentaMovil');
+        if (enlaceCuentaExistente) {
+            enlaceCuentaExistente.setAttribute("href", destinoCuenta);
+            if (tieneSesion) {
+                enlaceCuentaExistente.innerHTML = `<i class="fa-solid fa-user"></i>&nbsp; Mi perfil`;
+            }
+        }
     }
 
     const btnCerrar = document.getElementById("btnCerrarMenuMovil");

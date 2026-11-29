@@ -1,38 +1,44 @@
 const API_URL_PERFIL = "https://apilibreriaquimera.onrender.com";
 
+function obtenerSesionQuimera() {
+    try {
+        return JSON.parse(localStorage.getItem("usuarioQuimera") || "null");
+    } catch {
+        return null;
+    }
+}
+
 // 1. Verificamos que el usuario esté logueado
-const usuarioActivo = JSON.parse(localStorage.getItem('usuarioQuimera'));
+const usuarioActivo = obtenerSesionQuimera();
 
 if (!usuarioActivo) {
     window.location.href = "usuario.html";
 } else {
-    const saludoInicial = document.getElementById('saludoPerfil');
-    if (saludoInicial) {
+    const saludoInicial = document.getElementById("saludoPerfil");
+    if (saludoInicial && usuarioActivo.nombre) {
         saludoInicial.innerText = "Bienvenido, " + usuarioActivo.nombre;
     }
 }
 
-
-
-
 // 2. Botón para Cerrar Sesión
-const btnCerrarSesion = document.getElementById('btnCerrarSesion');
+const btnCerrarSesion = document.getElementById("btnCerrarSesion");
 if (btnCerrarSesion) {
-    btnCerrarSesion.addEventListener('click', () => {
-        let confirmacion = confirm("¿Estás seguro de que quieres cerrar sesión?");
+    btnCerrarSesion.addEventListener("click", () => {
+        const confirmacion = confirm("¿Estás seguro de que quieres cerrar sesión?");
         if (confirmacion) {
-            localStorage.removeItem('usuarioQuimera');
+            localStorage.removeItem("usuarioQuimera");
             window.location.href = "index.html";
         }
     });
 }
 
 // 3. Botón para Cambiar Contraseña
-const btnCambiarPass = document.getElementById('btnCambiarPass');
+const btnCambiarPass = document.getElementById("btnCambiarPass");
 if (btnCambiarPass) {
-    btnCambiarPass.addEventListener('click', async (e) => {
+    btnCambiarPass.addEventListener("click", async (e) => {
         e.preventDefault();
-        const nuevaPass = document.getElementById('nuevaPassword').value;
+        const sesionActual = obtenerSesionQuimera();
+        const nuevaPass = document.getElementById("nuevaPassword")?.value || "";
 
         if (!nuevaPass) {
             alert("Por favor escribe una nueva contraseña.");
@@ -40,20 +46,21 @@ if (btnCambiarPass) {
         }
 
         const datos = {
-            correo: usuarioActivo.correo,
+            correo: sesionActual?.correo || usuarioActivo?.correo || "",
             nuevaPassword: nuevaPass
         };
 
         try {
-            let respuesta = await fetch(`${API_URL_PERFIL}/api/cambiar-password`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+            const respuesta = await fetch(`${API_URL_PERFIL}/api/cambiar-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(datos)
             });
 
-            let resultado = await respuesta.json();
+            const resultado = await respuesta.json();
             alert(resultado.mensaje);
-            document.getElementById('nuevaPassword').value = "";
+            const inputPass = document.getElementById("nuevaPassword");
+            if (inputPass) inputPass.value = "";
         } catch (error) {
             console.error(error);
             alert("No se pudo conectar con el servidor.");
@@ -62,38 +69,39 @@ if (btnCambiarPass) {
 }
 
 // 4. Botón para Eliminar Cuenta
-const btnEliminarCuenta = document.getElementById('btnEliminarCuenta');
+const btnEliminarCuenta = document.getElementById("btnEliminarCuenta");
 if (btnEliminarCuenta) {
-    btnEliminarCuenta.addEventListener('click', async () => {
-        const pass = document.getElementById('passEliminar').value;
+    btnEliminarCuenta.addEventListener("click", async () => {
+        const sesionActual = obtenerSesionQuimera();
+        const pass = document.getElementById("passEliminar")?.value || "";
 
         if (!pass) {
             alert("Por favor escribe tu contraseña para confirmar.");
             return;
         }
 
-        let confirmacionSegura = confirm("¿ESTÁS TOTALMENTE SEGURO? Esta acción no se puede deshacer.");
+        const confirmacionSegura = confirm("¿ESTÁS TOTALMENTE SEGURO? Esta acción no se puede deshacer.");
         if (!confirmacionSegura) {
             return;
         }
 
         const datos = {
-            correo: usuarioActivo.correo,
+            correo: sesionActual?.correo || usuarioActivo?.correo || "",
             password: pass
         };
 
         try {
-            let respuesta = await fetch(`${API_URL_PERFIL}/eliminar-cuenta`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+            const respuesta = await fetch(`${API_URL_PERFIL}/eliminar-cuenta`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(datos)
             });
 
-            let resultado = await respuesta.json();
+            const resultado = await respuesta.json();
 
             if (resultado.exito) {
                 alert(resultado.mensaje);
-                localStorage.removeItem('usuarioQuimera');
+                localStorage.removeItem("usuarioQuimera");
                 window.location.href = "index.html";
             } else {
                 alert(resultado.mensaje);
@@ -106,10 +114,6 @@ if (btnEliminarCuenta) {
 }
 
 // 5. Cargar y guardar Datos Personales y de Envío
-function obtenerSesionQuimera() {
-    return JSON.parse(localStorage.getItem("usuarioQuimera"));
-}
-
 async function inicializarDatosPerfil() {
     const sesion = obtenerSesionQuimera();
     const idUsuario = sesion?.id_usuario ?? sesion?.id;
@@ -234,14 +238,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
-});
 
-
-document.addEventListener("DOMContentLoaded", () => {
-    const usuarioActual = JSON.parse(localStorage.getItem("usuarioQuimera"));
-    const esAdmin = usuarioActual?.correo?.toLowerCase() === "admin@quimera.com";
+    const esAdmin = u?.correo?.toLowerCase() === "admin@quimera.com";
     const btnIrAdmin = document.getElementById("btnIrAdmin");
-
     if (esAdmin && btnIrAdmin) {
         btnIrAdmin.style.display = "inline-block";
     }
