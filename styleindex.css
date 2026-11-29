@@ -212,72 +212,58 @@
     }
 }
 
-/* --- 6. RESPONSIVE MÓVIL (<= 768px) --- */
+/* --- 6. SOLO MÓVIL (<= 768px) --- */
 
 @media (max-width: 768px) {
     .LibreriaIMG {
-        min-height: 320px;
-        height: 52vh;
+        height: 300px;
+        min-height: 300px;
         background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center center;
+        background-position: center;
         animation: none;
     }
 
     .EncuentraLibro {
-        padding: 130px 12px 14px 12px;
-        background: rgba(252, 252, 252, 0.75);
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        padding: 24px 16px;
+        background: rgba(252, 252, 252, 0.92);
     }
 
     .TituloBanner {
-        font-size: 1.45rem;
-        line-height: 1.25;
-        margin-bottom: 10px;
-        word-break: break-word;
+        font-size: 1.5rem;
+        margin-bottom: 14px;
     }
 
     .quienes-somos {
         flex-direction: column;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
         padding: 36px 16px;
         margin-top: 0;
     }
 
-    /* 2 fichas en una sola línea en móvil */
     .VentanaCarrusel {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-        padding: 0 10px !important;
-        box-sizing: border-box !important;
+        overflow: hidden !important;
+        padding: 0 8px !important;
     }
 
     .VentanaCarrusel .ContenedorTarjetas {
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
-        align-items: stretch !important;
         gap: 12px !important;
         width: 100% !important;
-        padding: 10px 0 !important;
-        box-sizing: border-box !important;
     }
 
     .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {
         flex: 0 0 calc(50% - 6px) !important;
         min-width: calc(50% - 6px) !important;
         max-width: calc(50% - 6px) !important;
-        width: calc(50% - 6px) !important;
         margin: 0 !important;
-        padding: 10px !important;
-        box-sizing: border-box !important;
-    }
-
-    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro img {
-        height: 155px !important;
     }
 }
 

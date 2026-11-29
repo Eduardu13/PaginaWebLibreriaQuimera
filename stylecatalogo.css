@@ -447,39 +447,29 @@ main {
 }
 
 /* =======================================================
-   RESPONSIVE MÓVIL (<= 768px)
+   SOLO MÓVIL (<= 768px)
    ======================================================= */
 @media (max-width: 768px) {
     .wrapper {
-        grid-template-columns: 105px minmax(0, 1fr);
+        grid-template-columns: 96px minmax(0, 1fr);
     }
 
     aside {
-        padding: 0.75rem 0 0.75rem 0.4rem;
+        padding: 0.75rem 0 0.75rem 0;
+        margin-left: 0;
         height: auto;
-        min-height: 80vh;
-        gap: 1.5rem;
     }
 
     .menu {
+        padding-left: 0;
+        margin-left: 0;
         gap: 0.5rem;
     }
 
     .boton-menu {
-        padding: 0.7rem 0.35rem;
-        font-size: 0.78rem;
-        line-height: 1.25;
-        word-break: normal;
-        overflow-wrap: break-word;
-    }
-
-    .boton-carrito {
-        margin-top: 1rem;
-    }
-
-    .text-footer {
-        font-size: 0.7rem;
-        padding-right: 0.3rem;
+        padding: 0.65rem 0.25rem 0.65rem 0.35rem;
+        font-size: 0.75rem;
+        text-align: left;
     }
 
     main {
@@ -488,33 +478,11 @@ main {
         min-width: 0;
     }
 
-    .titulo-principal {
-        font-size: 1.35rem;
-        margin-top: 0;
-    }
-
     .contenedor-productos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.75rem;
     }
 
-    .producto-img {
-        height: 145px;
-        width: 100%;
-        object-fit: cover;
-    }
-
-    .producto-detalles {
-        margin-top: -1.2rem;
-        padding: 0.45rem;
-    }
-
-    .producto-titulo {
-        font-size: 0.85rem;
-        line-height: 1.2;
-    }
-
-    /* Carrito: desplazamiento horizontal para ver todo sin recortes */
     .carrito-productos {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -523,14 +491,5 @@ main {
 
     .carrito-producto {
         min-width: 460px;
-    }
-
-    .carrito-acciones {
-        flex-direction: column;
-        gap: 0.75rem;
-    }
-
-    .carrito-acciones-derecha {
-        flex-wrap: wrap;
     }
 }
