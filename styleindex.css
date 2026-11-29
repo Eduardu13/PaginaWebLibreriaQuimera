@@ -526,3 +526,41 @@ table a {
     list-style-type: none;
     color: #484f34;
 }
+
+
+@media (max-width: 768px) {
+    .LibreriaIMG {
+        min-height: 230px;
+    }
+
+    .EncuentraLibro {
+        padding: 72px 16px 24px 16px !important;
+    }
+
+    /* Solo 2 fichas visibles en una sola fila */
+    .VentanaCarrusel {
+        overflow: hidden !important;
+        padding: 0 8px !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+        transform: none !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro {
+        flex: 0 0 calc(50% - 6px) !important;
+        min-width: calc(50% - 6px) !important;
+        max-width: calc(50% - 6px) !important;
+        margin: 0 !important;
+    }
+
+    .VentanaCarrusel .ContenedorTarjetas .TarjetaLibro.oculta-movil {
+        display: none !important;
+    }
+}

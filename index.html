@@ -541,5 +541,91 @@
     </script>
 
     <script src="scriptBuscador.js"></script>
+
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const TAMANO_PAGINA_MOVIL = 2;
+    const paginasPorContenedor = {};
+
+    function esMovil() {
+        return window.innerWidth <= 768;
+    }
+
+    function aplicarPaginacionMovil(idContenedor) {
+        const contenedor = document.getElementById(idContenedor);
+        if (!contenedor) return;
+
+        const tarjetas = Array.from(contenedor.querySelectorAll(".TarjetaLibro"));
+        if (tarjetas.length === 0) return;
+
+        if (!esMovil()) {
+            tarjetas.forEach(t => t.classList.remove("oculta-movil"));
+            return;
+        }
+
+        const totalPaginas = Math.ceil(tarjetas.length / TAMANO_PAGINA_MOVIL);
+        let paginaActual = paginasPorContenedor[idContenedor] || 0;
+        if (paginaActual >= totalPaginas) paginaActual = 0;
+        if (paginaActual < 0) paginaActual = totalPaginas - 1;
+        paginasPorContenedor[idContenedor] = paginaActual;
+
+        const inicio = paginaActual * TAMANO_PAGINA_MOVIL;
+        const fin = inicio + TAMANO_PAGINA_MOVIL;
+
+        tarjetas.forEach((tarjeta, idx) => {
+            if (idx >= inicio && idx < fin) {
+                tarjeta.classList.remove("oculta-movil");
+            } else {
+                tarjeta.classList.add("oculta-movil");
+            }
+        });
+    }
+
+    function refrescarTodosLosCarruseles() {
+        ["banner-recomendaciones", "banner-novedades", "banner-ofertas"].forEach(aplicarPaginacionMovil);
+    }
+
+    const origAnterior = window.anterior;
+    const origSiguiente = window.siguiente;
+
+    window.anterior = function (idContenedor) {
+        if (esMovil()) {
+            const contenedor = document.getElementById(idContenedor);
+            const total = contenedor ? contenedor.querySelectorAll(".TarjetaLibro").length : 0;
+            const totalPaginas = Math.max(1, Math.ceil(total / TAMANO_PAGINA_MOVIL));
+            const actual = paginasPorContenedor[idContenedor] || 0;
+            paginasPorContenedor[idContenedor] = (actual - 1 + totalPaginas) % totalPaginas;
+            aplicarPaginacionMovil(idContenedor);
+            return;
+        }
+        if (typeof origAnterior === "function") origAnterior(idContenedor);
+    };
+
+    window.siguiente = function (idContenedor) {
+        if (esMovil()) {
+            const contenedor = document.getElementById(idContenedor);
+            const total = contenedor ? contenedor.querySelectorAll(".TarjetaLibro").length : 0;
+            const totalPaginas = Math.max(1, Math.ceil(total / TAMANO_PAGINA_MOVIL));
+            const actual = paginasPorContenedor[idContenedor] || 0;
+            paginasPorContenedor[idContenedor] = (actual + 1) % totalPaginas;
+            aplicarPaginacionMovil(idContenedor);
+            return;
+        }
+        if (typeof origSiguiente === "function") origSiguiente(idContenedor);
+    };
+
+    // Observa cuando se cargan o actualizan las tarjetas desde la API o caché
+    ["banner-recomendaciones", "banner-novedades", "banner-ofertas"].forEach(id => {
+        const cont = document.getElementById(id);
+        if (!cont) return;
+        new MutationObserver(() => aplicarPaginacionMovil(id)).observe(cont, { childList: true });
+    });
+
+    refrescarTodosLosCarruseles();
+    window.addEventListener("resize", refrescarTodosLosCarruseles);
+});
+</script>
+
 </body>
 </html>
