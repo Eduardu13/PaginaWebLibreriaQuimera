@@ -19,8 +19,27 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <style>
+        .texto-mis-pedidos-movil {
+            display: none;
+        }
+
+        /* Restaurar alineación original del botón en PC */
+        @media (min-width: 769px) {
+            .wrapper main .bloque-mis-pedidos {
+                text-align: right !important;
+            }
+        }
+
         /* Solo estilos exclusivos para móvil (<= 768px); en PC no se modifica nada */
         @media (max-width: 768px) {
+            .texto-mis-compras-pc {
+                display: none;
+            }
+
+            .texto-mis-pedidos-movil {
+                display: inline;
+            }
+
             .wrapper {
                 display: block !important;
                 width: 100% !important;
@@ -302,9 +321,10 @@
                 <p id="carrito-comprado" class="carrito-comprado disable" style="color: black">Muchas Gracias Por Tu Compra :D</p>
             </div>
 
-            <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: left;">
+            <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: right;">
                 <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
-                    Mis pedidos
+                    <span class="texto-mis-compras-pc">Mis compras</span>
+                    <span class="texto-mis-pedidos-movil">Mis pedidos</span>
                 </button>
                 <div id="contenedorCompras" style="margin-top: 15px; display: none; text-align: left; width: 100%;"></div>
             </div>
