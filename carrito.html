@@ -19,23 +19,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <style>
-        /* Garantiza que la clase .disable oculte elementos correctamente */
-        .disable {
-            display: none !important;
-        }
-
-        /* Ocultar "Seguir comprando" del bloque inferior en PC para no alterar la vista de escritorio */
-        .btn-seguir-comprando-movil {
-            display: none;
-        }
-
-        /* Solo modificaciones para móvil (<= 768px) */
+        /* Solo modificaciones para móvil (<= 768px); la vista en PC queda intacta */
         @media (max-width: 768px) {
             .wrapper {
                 display: block !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                padding: 16px 12px 36px 12px !important;
+                padding: 14px 10px 32px 10px !important;
                 box-sizing: border-box !important;
             }
 
@@ -44,6 +34,9 @@
             }
 
             .wrapper main {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 !important;
@@ -52,19 +45,42 @@
                 overflow: hidden !important;
             }
 
-            .titulo-principal {
+            /* Palabra "Carrito" siempre arriba de todo y a la izquierda */
+            .wrapper main .titulo-principal {
+                order: 1 !important;
+                display: block !important;
+                width: 100% !important;
+                float: none !important;
+                clear: both !important;
                 text-align: left !important;
-                margin: 8px 0 14px 2px !important;
+                margin: 0 0 14px 0 !important;
             }
 
             .contenedor-carrito {
+                order: 2 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 box-sizing: border-box !important;
             }
 
+            .contenedor-carrito .disable,
+            .contenedor-carrito p.disable,
+            .contenedor-carrito div.disable {
+                display: none !important;
+            }
+
+            #carrito-vacio:not(.disable) {
+                display: block !important;
+                width: 100% !important;
+                text-align: left !important;
+                margin: 0 0 14px 0 !important;
+            }
+
             /* Barra deslizadora horizontal para los productos */
-            .carrito-productos {
+            .contenedor-carrito .carrito-productos:not(.disable) {
                 display: flex !important;
                 flex-direction: row !important;
                 flex-wrap: nowrap !important;
@@ -82,21 +98,21 @@
                 scrollbar-color: #8fa464 #e4edd0;
             }
 
-            .carrito-productos::-webkit-scrollbar {
+            .contenedor-carrito .carrito-productos::-webkit-scrollbar {
                 height: 6px;
             }
 
-            .carrito-productos::-webkit-scrollbar-track {
+            .contenedor-carrito .carrito-productos::-webkit-scrollbar-track {
                 background: #e4edd0;
                 border-radius: 10px;
             }
 
-            .carrito-productos::-webkit-scrollbar-thumb {
+            .contenedor-carrito .carrito-productos::-webkit-scrollbar-thumb {
                 background: #8fa464;
                 border-radius: 10px;
             }
 
-            .carrito-producto {
+            .contenedor-carrito .carrito-producto {
                 flex: 0 0 92% !important;
                 min-width: 520px !important;
                 display: flex !important;
@@ -108,80 +124,98 @@
                 box-sizing: border-box !important;
             }
 
-            /* Contenedor de acciones apilado verticalmente dentro del cuadro verde claro */
-            .carrito-acciones {
+            /* Bloque de acciones pegado a la izquierda y apilado hacia abajo */
+            .contenedor-carrito .carrito-acciones:not(.disable) {
                 display: flex !important;
                 flex-direction: column !important;
-                align-items: stretch !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
                 gap: 10px !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 box-sizing: border-box !important;
             }
 
-            /* 1. Vaciar carrito */
-            .carrito-accion-izquierda {
-                display: block !important;
-                width: 100% !important;
-                box-sizing: border-box !important;
-            }
-
-            .carrito-accion-izquierda .carrito-acciones-vaciar {
-                display: block !important;
+            /* 1. Vaciar carrito pegado a la izquierda */
+            .contenedor-carrito .carrito-accion-izquierda {
+                display: flex !important;
+                justify-content: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                margin: 0 !important;
                 box-sizing: border-box !important;
             }
 
-            /* 2. Total a la izquierda y Comprar ahora a su lado en la misma fila */
-            .carrito-acciones-derecha {
+            .contenedor-carrito .carrito-acciones-vaciar {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: auto !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                white-space: nowrap !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 2. Total y Comprar ahora uno al lado del otro, pegados a la izquierda */
+            .contenedor-carrito .carrito-acciones-derecha {
                 display: flex !important;
                 flex-direction: row !important;
+                flex-wrap: nowrap !important;
                 align-items: stretch !important;
-                justify-content: space-between !important;
-                gap: 10px !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 box-sizing: border-box !important;
             }
 
-            .carrito-acciones-total {
-                flex: 1 1 0 !important;
-                min-width: 0 !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: space-between !important;
-                gap: 6px !important;
-                margin: 0 !important;
-                box-sizing: border-box !important;
-            }
-
-            .carrito-acciones-comprar {
-                flex: 1 1 0 !important;
+            .contenedor-carrito .carrito-acciones-total {
+                flex: 0 1 auto !important;
                 min-width: 0 !important;
                 width: auto !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 6px !important;
                 margin: 0 !important;
+                padding: 10px 12px !important;
+                white-space: nowrap !important;
                 box-sizing: border-box !important;
             }
 
-            /* 3. Mis pedidos al final */
-            .bloque-mis-pedidos {
+            .contenedor-carrito .carrito-acciones-comprar {
+                flex: 0 1 auto !important;
+                min-width: 0 !important;
+                width: auto !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 10px 14px !important;
+                white-space: nowrap !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 3. Mis pedidos al final, pegado a la izquierda */
+            .wrapper main .bloque-mis-pedidos {
+                order: 3 !important;
                 display: flex !important;
                 flex-direction: column !important;
-                align-items: stretch !important;
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
                 width: 100% !important;
                 max-width: 100% !important;
-                margin-top: 10px !important;
+                margin-top: 12px !important;
                 text-align: left !important;
                 box-sizing: border-box !important;
             }
 
-            .bloque-mis-pedidos #btnVerCompras {
-                display: block !important;
-                width: 100% !important;
+            .wrapper main .bloque-mis-pedidos #btnVerCompras {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: auto !important;
                 max-width: 100% !important;
                 margin: 0 !important;
+                white-space: nowrap !important;
                 box-sizing: border-box !important;
             }
         }
@@ -270,7 +304,7 @@
                 <p id="carrito-comprado" class="carrito-comprado disable" style="color: black">Muchas Gracias Por Tu Compra :D</p>
             </div>
 
-            <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: right;">
+            <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: left;">
                 <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
                     Mis pedidos
                 </button>
