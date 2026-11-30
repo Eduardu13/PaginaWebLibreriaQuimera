@@ -166,17 +166,15 @@ function actualizarBotonesCantidad() {
     });
 }
 
-
-
-
-// --- VER Y CANCELAR COMPRAS ---
+// --- VER Y CANCELAR PEDIDOS / COMPRAS ---
 if (btnVerCompras) {
     btnVerCompras.addEventListener("click", cargarCompras);
 }
+
 async function cargarCompras() {
     const usuario = JSON.parse(localStorage.getItem("usuarioQuimera"));
     if (!usuario) {
-        alert("Inicia sesión para ver tus compras.");
+        alert("Inicia sesión para ver tus pedidos.");
         return;
     }
 
@@ -184,7 +182,7 @@ async function cargarCompras() {
     contenedorCompras.style.display = "block";
     contenedorCompras.innerHTML = `
         <div style="border: 1px solid #d4d4d4; padding: 24px; border-radius: 12px; margin-top: 12px; background: #ffffff; color: #1f3541; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-            <p style="margin: 0; font-size: 16px;">Cargando tus compras...</p>
+            <p style="margin: 0; font-size: 16px;">Cargando tus pedidos...</p>
         </div>
     `;
 
@@ -204,7 +202,7 @@ async function cargarCompras() {
             contenedorCompras.innerHTML = `
                 <div style="border: 1px solid #d4d4d4; padding: 28px 24px; border-radius: 12px; margin-top: 12px; background: #ffffff; color: #1f3541; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
                     <i class="fa-solid fa-bag-shopping" style="font-size: 28px; color: #8fa464; margin-bottom: 10px; display: block;"></i>
-                    <p style="margin: 0 0 6px 0; font-size: 18px; font-weight: bold;">No tienes compras registradas todavía</p>
+                    <p style="margin: 0 0 6px 0; font-size: 18px; font-weight: bold;">No tienes pedidos registrados todavía</p>
                     <p style="margin: 0 0 16px 0; font-size: 15px; color: #555;">Cuando realices tu primer pedido en Librería Quimera, aparecerá aquí con todos sus detalles.</p>
                     <a href="catalogo.html" style="display: inline-block; background: #1f3541; color: #ffffff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-family: 'Marcellus', serif; font-size: 14px;">
                         Explorar catálogo
@@ -242,13 +240,11 @@ async function cargarCompras() {
         console.error("Error en cargarCompras:", error);
         contenedorCompras.innerHTML = `
             <div style="border: 1px solid #d4d4d4; padding: 24px; border-radius: 12px; margin-top: 12px; background: #ffffff; color: #8b0000; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
-                <p style="margin: 0; font-size: 16px;">No se pudieron cargar tus compras en este momento.</p>
+                <p style="margin: 0; font-size: 16px;">No se pudieron cargar tus pedidos en este momento.</p>
             </div>
         `;
     }
 }
-
-      
 
 async function cancelarCompra(idPedido) {
     if (!confirm("¿Seguro que quieres cancelar esta compra?")) return;

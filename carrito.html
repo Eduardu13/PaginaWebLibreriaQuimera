@@ -11,130 +11,232 @@
 
     <!-- Css global -->
     <link rel="stylesheet" href="global.css">
-    
     <link rel="stylesheet" href="stylecatalogo.css">
+    <link rel="stylesheet" href="menu-movil-quimera.css">
 
-<link rel="stylesheet" href="menu-movil-quimera.css">
-    <!-- Y CON ESTO SE PUEDO "VER" LOS ICONOS -->
+    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- ---------------------------- -->
-
-    <!-- MAS ICONOS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
+    <style>
+        /* Solo modificaciones para móvil (<= 768px); PC se mantiene intacta */
+        @media (max-width: 768px) {
+            .wrapper {
+                display: block !important;
+                width: 100% !important;
+                padding: 16px 12px 36px 12px !important;
+                box-sizing: border-box !important;
+            }
+
+            .wrapper aside {
+                display: none !important;
+            }
+
+            .wrapper main {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 16px 12px !important;
+                box-sizing: border-box !important;
+            }
+
+            .titulo-principal {
+                text-align: left !important;
+                margin: 8px 0 16px 4px !important;
+            }
+
+            .contenedor-carrito {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            /* Barra deslizadora horizontal para ver los detalles completos del producto */
+            .carrito-productos {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                gap: 12px !important;
+                width: 100% !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
+                padding-bottom: 10px !important;
+                margin-bottom: 16px !important;
+                scrollbar-width: thin;
+                scrollbar-color: #8fa464 #e4edd0;
+            }
+
+            .carrito-productos::-webkit-scrollbar {
+                height: 6px;
+            }
+
+            .carrito-productos::-webkit-scrollbar-track {
+                background: #e4edd0;
+                border-radius: 10px;
+            }
+
+            .carrito-productos::-webkit-scrollbar-thumb {
+                background: #8fa464;
+                border-radius: 10px;
+            }
+
+            .carrito-producto {
+                flex: 0 0 92% !important;
+                min-width: 540px !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 14px !important;
+                scroll-snap-align: start;
+                box-sizing: border-box !important;
+            }
+
+            .carrito-acciones {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .carrito-accion-izquierda,
+            .carrito-acciones-derecha {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
+                width: 100% !important;
+            }
+
+            .carrito-acciones-total {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .botones-extra-carrito-movil {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 10px !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                margin-top: 14px !important;
+                box-sizing: border-box !important;
+            }
+
+            .botones-extra-carrito-movil .btn-seguir-comprando-movil,
+            .botones-extra-carrito-movil #btnVerCompras {
+                flex: 1 1 46% !important;
+                text-align: center !important;
+                box-sizing: border-box !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    
     <div class="ColorBarraDeActividades">
         <div class="BarraDeActividadesMargen">
-                <div class="FilaSuperior">
-                    <div class="LogoYTitulo">
-                        <img src="LechuzaLogo.png" class="logo">
-                        <a>    
-                            <h3 style="color: white"> Libreria <br> Quimera</h3>
-                        </a>
-                    </div>
-
-                    <div class="BuscadorHeader">
-                        <form>
-                            <input type="search" name="q" placeholder="Título, Autor o ISBN">
-                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        </form>
-                    </div>
-
-                    <div class="AccionesUsuario">
-                        <a href="usuario.html" class="BotonUsuario">
-                            <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
-                        </a>
-
-                        <a href="carrito.html" class="BotonCarro">
-                            <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito </span> 
-                        </a>
-                    </div>
+            <div class="FilaSuperior">
+                <div class="LogoYTitulo">
+                    <img src="LechuzaLogo.png" class="logo" alt="Logo Librería Quimera">
+                    <a href="index.html">
+                        <h3 style="color: white"> Libreria <br> Quimera</h3>
+                    </a>
                 </div>
 
-                <div class="FilaInferior">
-                    <nav class="BarraDeActividades">
-                        <a href="index.html">Inicio</a>
-                        <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
-                        <a href="catalogo.html">Catalogo</a>
-                        <a href="novedades.html">Novedades</a>
-                        <a href="contacto.html">Contacto</a>
-                    </nav>
+                <div class="BuscadorHeader">
+                    <form>
+                        <input type="search" name="q" placeholder="Título, Autor o ISBN">
+                        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
                 </div>
-        </div>
-    </div>  
 
+                <div class="AccionesUsuario">
+                    <a href="usuario.html" class="BotonUsuario">
+                        <i class="fa-solid fa-user"> </i> <span style="margin-left: 10px;">Mi cuenta</span>
+                    </a>
 
-    
-    <div class="wrapper">
+                    <a href="carrito.html" class="BotonCarro">
+                        <i class="fa-solid fa-cart-arrow-down"> </i> <span style="margin-left: 10px;">Carrito </span>
+                    </a>
+                </div>
+            </div>
 
-            <aside>
-                 <header>
-                    <h1 class="logo" style="color: #9DAA75">Libreria Quimera</h1>
-                </header>
-                <nav>
-                    <ul>
-                        
-                        <li><a class="boton-menu boton-volver" href="catalogo.html" style="color: #bc0202;  font-size: 15px;"><i class="bi bi-arrow-return-left"></i> Seguir comprando </span></a></li>
-
-                        <li><a class="boton-menu boton-carrito active"  href="carrito.html" style="color: #bc0202;  font-size: 15px;"> <i class="fa-solid fa-cart-arrow-down"></i> Carrito </span></a></li>
-
-                    </ul>
+            <div class="FilaInferior">
+                <nav class="BarraDeActividades">
+                    <a href="index.html">Inicio</a>
+                    <a href="ofertas.html" style="color: rgb(188, 2, 2);"><strong>¡Ofertas!</strong></a>
+                    <a href="catalogo.html">Catalogo</a>
+                    <a href="novedades.html">Novedades</a>
+                    <a href="contacto.html">Contacto</a>
                 </nav>
-
-                <footer>
-                    <p class="text-footer" style=" color: #9DAA75;">&copy; Libreria Quimera 2026.</p>
-                </footer>
-            </aside>
-
-                 <main>
-                    <h2 class="titulo-principal"> Carrito</h2>
-                    <div class="contenedor-carrito">
-                        <p id="carrito-vacio" class="carrito-vacio" style="color: black"> Tu carrito estas vacio :(</p>
-
-                            <div id="carrito-productos" class="carrito-productos disable">
-
-                               <!-- Se llenara con el JS -->
-
-                            </div>
-
-                            <div id="carrito-acciones" class="carrito-acciones disable">
-
-                                <div class="carrito-accion-izquierda">
-                                    <button id="carrito-acciones-vaciar" class="carrito-acciones-vaciar"> Vaciar carrito</button>
-
-                                </div>
-                                <div class="carrito-acciones-derecha">
-                                        <div class="carrito-acciones-total">
-                                            <p>Total: </p>
-                                            <p id="total"> $597</p>
-                                        </div>
-                                        <button id="carrito-acciones-comprar" class="carrito-acciones-comprar">Comprar ahora</button>
-                                </div>
-                            </div>
-                                 <p id="carrito-comprado" class="carrito-comprado disable" style="color: black"> Muchas Gracias Por Tu Compra :D</p>
-
-                    </div>
-
-                    <div style="margin-top: 20px; text-align: right;">
-                        <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
-                            Mis compras
-                        </button>
-                        <div id="contenedorCompras" style="margin-top: 15px; display: none; text-align: left;"></div>
-                    </div>
-
-                 </main>
-
-                    
-
-                 
+            </div>
         </div>
+    </div>
 
-    
-        <script src="scriptCarrito.js"></script>
-        <script src="scriptBuscador.js"></script>
-        <script src="scriptBarRebelde.js"></script>
-        <script src="menu-movil-quimera.js"></script>
+    <div class="wrapper">
+        <aside>
+            <header>
+                <h1 class="logo" style="color: #9DAA75">Libreria Quimera</h1>
+            </header>
+            <nav>
+                <ul>
+                    <li><a class="boton-menu boton-volver" href="catalogo.html" style="color: #bc0202; font-size: 15px;"><i class="bi bi-arrow-return-left"></i> Seguir comprando</a></li>
+                    <li><a class="boton-menu boton-carrito active" href="carrito.html" style="color: #bc0202; font-size: 15px;"><i class="fa-solid fa-cart-arrow-down"></i> Carrito</a></li>
+                </ul>
+            </nav>
+
+            <footer>
+                <p class="text-footer" style="color: #9DAA75;">&copy; Libreria Quimera 2026.</p>
+            </footer>
+        </aside>
+
+        <main>
+            <h2 class="titulo-principal">Carrito</h2>
+            <div class="contenedor-carrito">
+                <p id="carrito-vacio" class="carrito-vacio" style="color: black">Tu carrito esta vacio :(</p>
+
+                <div id="carrito-productos" class="carrito-productos disable">
+                    <!-- Se llenara con el JS -->
+                </div>
+
+                <div id="carrito-acciones" class="carrito-acciones disable">
+                    <div class="carrito-accion-izquierda">
+                        <button id="carrito-acciones-vaciar" class="carrito-acciones-vaciar">Vaciar carrito</button>
+                    </div>
+                    <div class="carrito-acciones-derecha">
+                        <div class="carrito-acciones-total">
+                            <p>Total:</p>
+                            <p id="total">$597</p>
+                        </div>
+                        <button id="carrito-acciones-comprar" class="carrito-acciones-comprar">Comprar ahora</button>
+                    </div>
+                </div>
+
+                <p id="carrito-comprado" class="carrito-comprado disable" style="color: black">Muchas Gracias Por Tu Compra :D</p>
+            </div>
+
+            <div class="botones-extra-carrito-movil" style="margin-top: 20px; text-align: right;">
+                <a href="catalogo.html" class="btn-seguir-comprando-movil" style="display: inline-block; margin-right: 8px; padding: 8px 14px; border-radius: 6px; background: #e4edd0; color: #1f3541; text-decoration: none; font-family: 'Marcellus', serif;">
+                    <i class="bi bi-arrow-return-left"></i> Seguir comprando
+                </a>
+                <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
+                    Mis pedidos
+                </button>
+                <div id="contenedorCompras" style="margin-top: 15px; display: none; text-align: left; width: 100%;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scriptCarrito.js"></script>
+    <script src="scriptBuscador.js"></script>
+    <script src="scriptBarRebelde.js"></script>
+    <script src="menu-movil-quimera.js"></script>
 </body>
 </html>
