@@ -19,11 +19,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <style>
-        .texto-mis-pedidos-movil {
-            display: none;
-        }
-
-        /* Restaurar alineación original del botón en PC */
+        /* Restaurar alineación original del bloque de compras en PC */
         @media (min-width: 769px) {
             .wrapper main .bloque-mis-pedidos {
                 text-align: right !important;
@@ -32,12 +28,10 @@
 
         /* Solo estilos exclusivos para móvil (<= 768px); en PC no se modifica nada */
         @media (max-width: 768px) {
-            .texto-mis-compras-pc {
-                display: none;
-            }
-
-            .texto-mis-pedidos-movil {
-                display: inline;
+            html,
+            body {
+                background-color: #8fa464 !important;
+                min-height: 100vh;
             }
 
             .wrapper {
@@ -45,6 +39,7 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 padding: 14px 10px 32px 10px !important;
+                background-color: #8fa464 !important;
                 box-sizing: border-box !important;
             }
 
@@ -141,7 +136,7 @@
                 box-sizing: border-box !important;
             }
 
-            /* 3. Botones uno debajo del otro, pegados a la izquierda */
+            /* 3. Botones uno debajo del otro, alineados al mismo borde izquierdo */
             .contenedor-carrito .carrito-acciones:not(.disable) {
                 display: flex !important;
                 flex-direction: column !important;
@@ -153,7 +148,7 @@
                 box-sizing: border-box !important;
             }
 
-            /* Fila 1 de botones: Vaciar carrito */
+            /* Fila 1: Vaciar carrito */
             .contenedor-carrito .carrito-accion-izquierda {
                 display: flex !important;
                 justify-content: flex-start !important;
@@ -174,7 +169,7 @@
                 box-sizing: border-box !important;
             }
 
-            /* Fila 2 de botones: Total y Comprar ahora juntos en la misma línea */
+            /* Fila 2: Total y Comprar ahora juntos en la misma línea */
             .contenedor-carrito .carrito-acciones-derecha {
                 display: flex !important;
                 flex-direction: row !important;
@@ -211,7 +206,7 @@
                 box-sizing: border-box !important;
             }
 
-            /* Fila 3 de botones: Mis pedidos al final, pegado a la izquierda */
+            /* Fila 3: Mis compras al final, alineado con los demás botones */
             .wrapper main .bloque-mis-pedidos {
                 order: 3 !important;
                 display: flex !important;
@@ -221,6 +216,7 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 margin-top: 10px !important;
+                padding: 0 !important;
                 text-align: left !important;
                 box-sizing: border-box !important;
             }
@@ -323,8 +319,7 @@
 
             <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: right;">
                 <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
-                    <span class="texto-mis-compras-pc">Mis compras</span>
-                    <span class="texto-mis-pedidos-movil">Mis pedidos</span>
+                    Mis compras
                 </button>
                 <div id="contenedorCompras" style="margin-top: 15px; display: none; text-align: left; width: 100%;"></div>
             </div>
