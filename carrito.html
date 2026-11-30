@@ -19,11 +19,22 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <style>
-        /* Solo modificaciones para móvil (<= 768px); PC se mantiene intacta */
+        /* Garantiza que la clase .disable oculte elementos correctamente */
+        .disable {
+            display: none !important;
+        }
+
+        /* Ocultar "Seguir comprando" del bloque inferior en PC para no alterar la vista de escritorio */
+        .btn-seguir-comprando-movil {
+            display: none;
+        }
+
+        /* Solo modificaciones para móvil (<= 768px) */
         @media (max-width: 768px) {
             .wrapper {
                 display: block !important;
                 width: 100% !important;
+                max-width: 100% !important;
                 padding: 16px 12px 36px 12px !important;
                 box-sizing: border-box !important;
             }
@@ -38,11 +49,12 @@
                 margin: 0 !important;
                 padding: 16px 12px !important;
                 box-sizing: border-box !important;
+                overflow: hidden !important;
             }
 
             .titulo-principal {
                 text-align: left !important;
-                margin: 8px 0 16px 4px !important;
+                margin: 8px 0 14px 2px !important;
             }
 
             .contenedor-carrito {
@@ -51,19 +63,21 @@
                 box-sizing: border-box !important;
             }
 
-            /* Barra deslizadora horizontal para ver los detalles completos del producto */
+            /* Barra deslizadora horizontal para los productos */
             .carrito-productos {
                 display: flex !important;
                 flex-direction: row !important;
                 flex-wrap: nowrap !important;
                 gap: 12px !important;
                 width: 100% !important;
+                max-width: 100% !important;
                 overflow-x: auto !important;
                 overflow-y: hidden !important;
                 -webkit-overflow-scrolling: touch;
                 scroll-snap-type: x proximity;
                 padding-bottom: 10px !important;
-                margin-bottom: 16px !important;
+                margin-bottom: 14px !important;
+                box-sizing: border-box !important;
                 scrollbar-width: thin;
                 scrollbar-color: #8fa464 #e4edd0;
             }
@@ -84,56 +98,90 @@
 
             .carrito-producto {
                 flex: 0 0 92% !important;
-                min-width: 540px !important;
+                min-width: 520px !important;
                 display: flex !important;
                 flex-direction: row !important;
                 align-items: center !important;
                 justify-content: space-between !important;
-                gap: 14px !important;
+                gap: 12px !important;
                 scroll-snap-align: start;
                 box-sizing: border-box !important;
             }
 
+            /* Contenedor de acciones apilado verticalmente dentro del cuadro verde claro */
             .carrito-acciones {
                 display: flex !important;
                 flex-direction: column !important;
                 align-items: stretch !important;
-                gap: 12px !important;
+                gap: 10px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 1. Vaciar carrito */
+            .carrito-accion-izquierda {
+                display: block !important;
                 width: 100% !important;
                 box-sizing: border-box !important;
             }
 
-            .carrito-accion-izquierda,
+            .carrito-accion-izquierda .carrito-acciones-vaciar {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 2. Total a la izquierda y Comprar ahora a su lado en la misma fila */
             .carrito-acciones-derecha {
                 display: flex !important;
-                flex-direction: column !important;
+                flex-direction: row !important;
                 align-items: stretch !important;
+                justify-content: space-between !important;
                 gap: 10px !important;
                 width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
             }
 
             .carrito-acciones-total {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
-                width: 100% !important;
+                gap: 6px !important;
+                margin: 0 !important;
                 box-sizing: border-box !important;
             }
 
-            .botones-extra-carrito-movil {
+            .carrito-acciones-comprar {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                width: auto !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            /* 3. Mis pedidos al final */
+            .bloque-mis-pedidos {
                 display: flex !important;
-                flex-wrap: wrap !important;
-                gap: 10px !important;
-                justify-content: space-between !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
                 width: 100% !important;
-                margin-top: 14px !important;
+                max-width: 100% !important;
+                margin-top: 10px !important;
+                text-align: left !important;
                 box-sizing: border-box !important;
             }
 
-            .botones-extra-carrito-movil .btn-seguir-comprando-movil,
-            .botones-extra-carrito-movil #btnVerCompras {
-                flex: 1 1 46% !important;
-                text-align: center !important;
+            .bloque-mis-pedidos #btnVerCompras {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
                 box-sizing: border-box !important;
             }
         }
@@ -222,10 +270,7 @@
                 <p id="carrito-comprado" class="carrito-comprado disable" style="color: black">Muchas Gracias Por Tu Compra :D</p>
             </div>
 
-            <div class="botones-extra-carrito-movil" style="margin-top: 20px; text-align: right;">
-                <a href="catalogo.html" class="btn-seguir-comprando-movil" style="display: inline-block; margin-right: 8px; padding: 8px 14px; border-radius: 6px; background: #e4edd0; color: #1f3541; text-decoration: none; font-family: 'Marcellus', serif;">
-                    <i class="bi bi-arrow-return-left"></i> Seguir comprando
-                </a>
+            <div class="bloque-mis-pedidos" style="margin-top: 20px; text-align: right;">
                 <button id="btnVerCompras" type="button" class="carrito-acciones-vacia">
                     Mis pedidos
                 </button>
