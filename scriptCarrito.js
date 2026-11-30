@@ -17,12 +17,23 @@ const contenedorCompras = document.getElementById("contenedorCompras");
 
 function cargarProductosCarrito() {
     if (LibrosEnCarrito && LibrosEnCarrito.length > 0) {
-        contenedorCarritoVacio.classList.add("disable");
-        contenedorCarritoProductos.classList.remove("disable");
-        contenedorCarritoAcciones.classList.remove("disable");
-        contenedorCarritoComprado.classList.add("disable");
-
-        contenedorCarritoProductos.innerHTML = "";
+        if (contenedorCarritoVacio) {
+            contenedorCarritoVacio.classList.add("disable");
+            contenedorCarritoVacio.style.display = "none";
+        }
+        if (contenedorCarritoProductos) {
+            contenedorCarritoProductos.classList.remove("disable");
+            contenedorCarritoProductos.style.display = "";
+            contenedorCarritoProductos.innerHTML = "";
+        }
+        if (contenedorCarritoAcciones) {
+            contenedorCarritoAcciones.classList.remove("disable");
+            contenedorCarritoAcciones.style.display = "";
+        }
+        if (contenedorCarritoComprado) {
+            contenedorCarritoComprado.classList.add("disable");
+            contenedorCarritoComprado.style.display = "none";
+        }
 
         LibrosEnCarrito.forEach(producto => {
             const div = document.createElement("div");
@@ -62,10 +73,23 @@ function cargarProductosCarrito() {
             contenedorCarritoProductos.append(div);
         });
     } else {
-        contenedorCarritoVacio.classList.remove("disable");
-        contenedorCarritoProductos.classList.add("disable");
-        contenedorCarritoAcciones.classList.add("disable");
-        contenedorCarritoComprado.classList.add("disable");
+        if (contenedorCarritoVacio) {
+            contenedorCarritoVacio.classList.remove("disable");
+            contenedorCarritoVacio.style.display = "";
+        }
+        if (contenedorCarritoProductos) {
+            contenedorCarritoProductos.innerHTML = "";
+            contenedorCarritoProductos.classList.add("disable");
+            contenedorCarritoProductos.style.display = "none";
+        }
+        if (contenedorCarritoAcciones) {
+            contenedorCarritoAcciones.classList.add("disable");
+            contenedorCarritoAcciones.style.display = "none";
+        }
+        if (contenedorCarritoComprado) {
+            contenedorCarritoComprado.classList.add("disable");
+            contenedorCarritoComprado.style.display = "none";
+        }
     }
 
     actualizarBotonesEliminar();
@@ -97,8 +121,8 @@ if (botonVaciar) {
 }
 
 function vaciarCarrito() {
-    LibrosEnCarrito.length = 0;
-    localStorage.setItem("libros-en-carrito", JSON.stringify(LibrosEnCarrito));
+    LibrosEnCarrito = [];
+    localStorage.setItem("libros-en-carrito", JSON.stringify([]));
     cargarProductosCarrito();
 }
 
