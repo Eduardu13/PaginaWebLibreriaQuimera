@@ -34,14 +34,12 @@
             background-color: var(--bg-pagina);
             color: var(--texto);
             line-height: 1.5;
-            overflow-x: hidden;
         }
 
         .contenedor-admin {
             max-width: 1220px;
             margin: 28px auto;
             padding: 0 20px 40px;
-            width: 100%;
         }
 
         .cabecera-admin {
@@ -118,7 +116,6 @@
             border-radius: 14px;
             padding: 22px;
             box-shadow: 0 6px 16px rgba(31, 53, 65, 0.08);
-            min-width: 0;
         }
 
         .tarjeta-admin h3 {
@@ -139,7 +136,6 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            min-width: 0;
         }
 
         .grupo-campo label {
@@ -160,8 +156,6 @@
             background-color: #ffffff;
             color: var(--texto);
             outline: none;
-            width: 100%;
-            max-width: 100%;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -223,7 +217,7 @@
 
         .grid-dos-columnas {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 22px;
             align-items: start;
             margin-top: 22px;
@@ -231,7 +225,7 @@
 
         .grid-tres-columnas {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 18px;
             margin-top: 18px;
         }
@@ -244,7 +238,7 @@
         }
 
         .barra-filtros input {
-            flex: 1 1 170px;
+            flex: 1 1 180px;
             min-width: 0;
         }
 
@@ -264,13 +258,6 @@
             border-radius: 10px;
             padding: 12px 14px;
             margin-bottom: 10px;
-            min-width: 0;
-        }
-
-        .item-libro > div:first-child {
-            flex: 1;
-            min-width: 0;
-            overflow-wrap: anywhere;
         }
 
         .item-libro small {
@@ -299,7 +286,6 @@
             border-radius: 10px;
             padding: 14px 16px;
             margin-bottom: 12px;
-            overflow-wrap: anywhere;
         }
 
         .item-pedido p {
@@ -321,7 +307,6 @@
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 18px;
-            min-width: 0;
         }
 
         .caja-banner-actual img {
@@ -362,37 +347,55 @@
             gap: 10px;
         }
 
-        @media (max-width: 900px) {
-            .grid-dos-columnas,
-            .grid-tres-columnas {
-                grid-template-columns: 1fr;
-            }
-        }
-
+        /* CAMBIOS EXCLUSIVOS PARA MÓVIL (<= 768px) */
         @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
             .contenedor-admin {
-                margin: 14px auto;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                margin: 12px auto;
                 padding: 0 12px 32px;
+                width: 100%;
             }
 
             .cabecera-admin {
-                padding: 14px 16px;
+                order: 1;
                 flex-direction: column;
                 align-items: stretch;
+                padding: 14px 16px;
+                gap: 10px;
             }
 
             .cabecera-admin h2 {
                 font-size: 1.25rem;
             }
 
+            .btn-mi-perfil-admin {
+                display: none !important;
+            }
+
+            .acciones-cabecera {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+            }
+
             .acciones-cabecera .btn-admin {
-                flex: 1 1 auto;
+                width: 100%;
             }
 
             .barra-secciones-admin {
+                order: 2;
+                display: flex;
                 flex-direction: column;
                 gap: 8px;
-                margin-top: 14px;
+                margin-top: 0;
+                width: 100%;
             }
 
             .barra-secciones-admin .btn-seccion-admin {
@@ -400,28 +403,77 @@
                 text-align: center;
             }
 
+            #seccionGestionAdmin {
+                order: 3;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
+            #seccionDisenoAdmin {
+                order: 3;
+                flex-direction: column;
+                gap: 14px;
+                width: 100%;
+            }
+
             .barra-subsecciones {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                display: flex;
+                flex-direction: column;
                 gap: 8px;
-                margin-top: 14px;
-                padding: 8px;
+                margin-top: 0;
+                padding: 10px;
+                width: 100%;
             }
 
             .barra-subsecciones .btn-seccion-admin.pequena {
                 width: 100%;
-                padding: 8px 10px;
-                font-size: 0.85rem;
-                white-space: normal;
                 text-align: center;
             }
 
-            .tarjeta-admin {
-                padding: 16px 14px;
+            #subseccionInicioAdmin,
+            #subseccionOfertasAdmin,
+            #subseccionNovedadesAdmin,
+            #subseccionCatalogoAdmin,
+            #subseccionPedidosMensajesAdmin,
+            #subseccionContactoAdmin {
+                width: 100%;
             }
 
-            .grid-formulario {
-                grid-template-columns: 1fr;
+            .tarjeta-admin,
+            .caja-banner-actual {
+                width: 100%;
+                padding: 16px 14px;
+                margin-top: 0 !important;
+            }
+
+            .grid-formulario,
+            .grid-dos-columnas,
+            .grid-tres-columnas {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 12px;
+                width: 100%;
+            }
+
+            .grupo-campo,
+            input[type="text"],
+            input[type="number"],
+            input[type="file"],
+            select {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .barra-guardar {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .barra-guardar .btn-admin {
+                width: 100%;
             }
 
             .item-libro {
@@ -431,20 +483,22 @@
             }
 
             .acciones-libro {
-                flex-direction: row;
+                flex-direction: column;
                 width: 100%;
                 min-width: 0;
             }
 
-            .acciones-libro .btn-admin {
-                flex: 1 1 0;
-                width: auto;
+            .barra-filtros {
+                flex-direction: column;
+                gap: 8px;
             }
 
+            .barra-filtros input,
+            .barra-filtros select,
+            .barra-filtros button,
             .barra-filtros input[id^="inputRespuesta-"] {
-                flex: 1 1 100%;
-                min-width: 0;
                 width: 100%;
+                flex: none;
             }
         }
     </style>
@@ -456,7 +510,7 @@
         <header class="cabecera-admin">
             <h2>Panel de Administración — Librería Quimera</h2>
             <div class="acciones-cabecera">
-                <a href="perfil.html" class="btn-admin btn-claro">Mi perfil</a>
+                <a href="perfil.html" class="btn-admin btn-claro btn-mi-perfil-admin">Mi perfil</a>
                 <a href="index.html" class="btn-admin btn-claro">Salir a la tienda</a>
                 <button type="button" id="btnCerrarSesionAdmin" class="btn-admin btn-peligro">
                     Cerrar sesión

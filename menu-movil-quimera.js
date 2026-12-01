@@ -31,6 +31,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     const destinoPerfil = !tieneSesion ? "usuario.html" : "perfil.html";
     const textoCuenta = !tieneSesion ? "Mi cuenta" : "Mi perfil";
 
+    function sincronizarBotonesCuentaGlobales() {
+        const candidatos = document.querySelectorAll(
+            '#enlaceCuentaMovil, #btnCuentaHeader, #enlaceCuentaHeader, a[href="usuario.html"], a[href="perfil.html"]'
+        );
+
+        candidatos.forEach(el => {
+            if (el.closest("#drawerMenuQuimera")) return;
+            const textoActual = (el.textContent || "").toLowerCase();
+            const esEnlaceCuenta =
+                el.id === "btnCuentaHeader" ||
+                el.id === "enlaceCuentaHeader" ||
+                el.getAttribute("href") === "usuario.html" ||
+                el.getAttribute("href") === "perfil.html" ||
+                textoActual.includes("mi cuenta") ||
+                textoActual.includes("mi perfil");
+
+            if (!esEnlaceCuenta) return;
+
+            el.setAttribute("href", destinoPerfil);
+
+            const icono = el.querySelector("i");
+            if (icono) {
+                el.innerHTML = "";
+                el.appendChild(icono);
+                el.appendChild(document.createTextNode(`\u00A0 ${textoCuenta}`));
+            } else {
+                el.textContent = textoCuenta;
+            }
+        });
+    }
+
+    sincronizarBotonesCuentaGlobales();
+
     let btnAbrir = document.getElementById("btnMenuMovil");
     if (!btnAbrir && filaSuperior) {
         btnAbrir = document.createElement("button");
@@ -86,7 +119,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         `;
         document.body.appendChild(drawer);
     } else {
-        const enlaceCuentaExistente = drawer.querySelector('a[href="usuario.html"], #enlaceCuentaMovil');
+        const enlaceCuentaExistente = drawer.querySelector('a[href="usuario.html"], a[href="perfil.html"], #enlaceCuentaMovil');
         if (enlaceCuentaExistente) {
             enlaceCuentaExistente.setAttribute("href", destinoPerfil);
             enlaceCuentaExistente.innerHTML = `<i class="fa-solid fa-user"></i>&nbsp; ${textoCuenta}`;
