@@ -347,7 +347,7 @@
             gap: 10px;
         }
 
-        /* MÓVIL (<= 768px): TODO UNO DEBAJO DEL OTRO, OCUPANDO EL ANCHO COMPLETO */
+        /* MÓVIL (<= 768px): TODO UNO DEBAJO DEL OTRO, RESPETANDO MOSTRAR/OCULTAR DE PESTAÑAS */
         @media (max-width: 768px) {
             html,
             body {
@@ -420,12 +420,8 @@
             #seccionGestionAdmin,
             #seccionDisenoAdmin {
                 order: 3 !important;
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
                 width: 100% !important;
                 min-width: 0 !important;
-                gap: 14px !important;
             }
 
             .barra-subsecciones {
@@ -436,6 +432,7 @@
                 min-width: 0 !important;
                 gap: 8px !important;
                 margin-top: 0 !important;
+                margin-bottom: 14px !important;
                 padding: 10px !important;
             }
 
@@ -451,23 +448,18 @@
             #subseccionCatalogoAdmin,
             #subseccionPedidosMensajesAdmin,
             #subseccionContactoAdmin {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
                 width: 100% !important;
                 min-width: 0 !important;
-                gap: 14px !important;
             }
 
             .tarjeta-admin,
             .caja-banner-actual {
-                display: flex !important;
-                flex-direction: column !important;
-                align-items: stretch !important;
+                display: block !important;
                 width: 100% !important;
                 min-width: 0 !important;
                 padding: 16px 14px !important;
                 margin-top: 0 !important;
+                margin-bottom: 14px !important;
             }
 
             .grid-formulario,
@@ -555,7 +547,7 @@
         <header class="cabecera-admin">
             <h2>Panel de Administración — Librería Quimera</h2>
             <div class="acciones-cabecera">
-                
+                <a href="perfil.html" class="btn-admin btn-claro btn-mi-perfil-admin">Mi perfil</a>
                 <a href="index.html" class="btn-admin btn-claro">Salir a la tienda</a>
                 <button type="button" id="btnCerrarSesionAdmin" class="btn-admin btn-peligro">
                     Cerrar sesión
