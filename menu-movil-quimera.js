@@ -25,11 +25,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const tieneSesion = Boolean(
         sesionActiva && (sesionActiva.correo || sesionActiva.id || sesionActiva.id_usuario)
     );
-    const destinoCuenta = !tieneSesion
-        ? "usuario.html"
-        : ((sesionActiva.correo || "").toLowerCase() === CORREO_ADMIN.toLowerCase()
-            ? "admin.html"
-            : "perfil.html");
+    const esAdminSesion = Boolean(
+        tieneSesion && (sesionActiva.correo || "").toLowerCase() === CORREO_ADMIN.toLowerCase()
+    );
+    const destinoPerfil = !tieneSesion ? "usuario.html" : "perfil.html";
+    const textoCuenta = !tieneSesion ? "Mi cuenta" : "Mi perfil";
 
     let btnAbrir = document.getElementById("btnMenuMovil");
     if (!btnAbrir && filaSuperior) {
@@ -67,7 +67,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <button type="button" id="btnCerrarMenuMovil" class="BtnCerrarDrawerQuimera" aria-label="Cerrar menú">✕</button>
             </div>
             <ul class="DrawerListaQuimera">
-                <li><a id="enlaceCuentaMovil" href="${destinoCuenta}"><i class="fa-solid fa-user"></i>&nbsp; ${tieneSesion ? "Mi perfil" : "Mi cuenta"}</a></li>
+                <li><a id="enlaceCuentaMovil" href="${destinoPerfil}"><i class="fa-solid fa-user"></i>&nbsp; ${textoCuenta}</a></li>
+                ${esAdminSesion ? `<li><a id="enlaceAdminMovil" href="admin.html"><i class="fa-solid fa-sliders"></i>&nbsp; Panel de Administración</a></li>` : ""}
                 <li><a href="carrito.html"><i class="fa-solid fa-cart-arrow-down"></i>&nbsp; Carrito (<span id="numeritoMovil">0</span>)</a></li>
                 <li class="DrawerSeparadorQuimera"></li>
                 <li><a href="index.html">Inicio</a></li>
@@ -87,10 +88,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
         const enlaceCuentaExistente = drawer.querySelector('a[href="usuario.html"], #enlaceCuentaMovil');
         if (enlaceCuentaExistente) {
-            enlaceCuentaExistente.setAttribute("href", destinoCuenta);
-            if (tieneSesion) {
-                enlaceCuentaExistente.innerHTML = `<i class="fa-solid fa-user"></i>&nbsp; Mi perfil`;
-            }
+            enlaceCuentaExistente.setAttribute("href", destinoPerfil);
+            enlaceCuentaExistente.innerHTML = `<i class="fa-solid fa-user"></i>&nbsp; ${textoCuenta}`;
+        }
+
+        let enlaceAdminExistente = drawer.querySelector("#enlaceAdminMovil");
+        if (esAdminSesion && !enlaceAdminExistente && enlaceCuentaExistente?.parentElement) {
+            const liAdmin = document.createElement("li");
+            liAdmin.innerHTML = `<a id="enlaceAdminMovil" href="admin.html"><i class="fa-solid fa-sliders"></i>&nbsp; Panel de Administración</a>`;
+            enlaceCuentaExistente.parentElement.insertAdjacentElement("afterend", liAdmin);
+        } else if (!esAdminSesion && enlaceAdminExistente?.parentElement) {
+            enlaceAdminExistente.parentElement.remove();
         }
     }
 
@@ -123,7 +131,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         sublista.innerHTML = html;
 
-        // Si el usuario está en catalogo.html y toca una categoría, filtra al instante sin recargar de más
         sublista.querySelectorAll("a").forEach(enlace => {
             enlace.addEventListener("click", (e) => {
                 const url = new URL(enlace.href, window.location.href);
@@ -153,7 +160,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     renderizarCategoriasDesplegable(categoriasIniciales);
 
-    // Consulta la API para reflejar categorías nuevas agregadas desde el panel de administrador
     try {
         const resp = await fetch(`${API_URL_MENU}/api/admin/categorias`);
         if (resp.ok) {

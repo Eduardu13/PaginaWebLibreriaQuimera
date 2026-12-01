@@ -3191,7 +3191,6 @@ const CategoriasBase = [
 ];
 
 const LibrosBase = [
-    // Libros de clasicos ------------------------------------------------------------------------------------------
     { id: "libroClasico-01", titulo: "Don Quijote de la Mancha", imagen: "./img/libro1.png", autor: "Miguel de Cervantes", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 349 },
     { id: "libroClasico-02", titulo: "Orgullo y Prejuicio", imagen: "./img/libro2.jpg", autor: "Jane Austen", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 253 },
     { id: "libroClasico-03", titulo: "El Principito", imagen: "./img/libro3.jpg", autor: "Antoine de Saint-Exupéry", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 148 },
@@ -3199,7 +3198,7 @@ const LibrosBase = [
     { id: "libroClasico-05", titulo: "Cien Años de Soledad", imagen: "./img/libro5.jpg", autor: "Gabriel García Márquez", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 298 },
     { id: "libroClasico-06", titulo: "Crimen y Castigo", imagen: "./img/libro6.jpg", autor: "Fiódor Dostoyevski", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 405 },
     { id: "libroClasico-07", titulo: "El Gran Gatsby", imagen: "./img/libro7.jpg", autor: "F. Scott Fitzgerald", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 249 },
-    { id: "ibroClasico-08", titulo: "Moby Dick", imagen: "./img/libro8.jpg", autor: "Herman Melville", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 372 },
+    { id: "libroClasico-08", titulo: "Moby Dick", imagen: "./img/libro8.jpg", autor: "Herman Melville", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 372 },
     { id: "libroClasico-09", titulo: "Cumbres Borrascosas", imagen: "./img/libro9.jpg", autor: "Emily Brontë", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 284 },
     { id: "libroClasico-10", titulo: "El Retrato de Dorian Gray", imagen: "./img/libro10.jpg", autor: "Oscar Wilde", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 223 },
     { id: "libroClasico-11", titulo: "Frankenstein", imagen: "./img/libro11.jpg", autor: "Mary Shelley", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 278 },
@@ -3213,7 +3212,6 @@ const LibrosBase = [
     { id: "libroClasico-19", titulo: "Metamorfosis", imagen: "./img/libro19.jpg", autor: "Franz Kafka", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 117 },
     { id: "libroClasico-20", titulo: "Romeo y Julieta", imagen: "./img/libro20.jpg", autor: "William Shakespeare", categoria: { nombre: "Libros Clasicos", id: "clasicos" }, precio: 229 },
 
-    // Libros de romance ------------------------------------------------------------------------------------------
     { id: "libroRomance-01", titulo: "Besos de Canelo y Hielo", imagen: "./img/libro21.jpg", autor: "Estela Bescós", categoria: { nombre: "Libros de Romance", id: "romance" }, precio: 349 },
     { id: "libroRomance-02", titulo: "Mas Que rivales", imagen: "./img/libro22.jpg", autor: "Richel Reid", categoria: { nombre: "Libros Romance", id: "romance" }, precio: 303 },
     { id: "libroRomance-03", titulo: "Girl Haunts Boy ", imagen: "./img/libro23.jpg", autor: "Cesar Vitale", categoria: { nombre: "Libros Romance", id: "romance" }, precio: 234 },
@@ -3235,7 +3233,6 @@ const LibrosBase = [
     { id: "libroRomance-19", titulo: "Mil Besos Tuyos", imagen: "./img/libro39.jpg", autor: "Tillie Cole", categoria: { nombre: "Libros Romance", id: "romance" }, precio: 229 },
     { id: "libroRomance-20", titulo: "Un Cuento de Perfecto Infinito", imagen: "./img/libro40.jpg", autor: "Elísabet Benavent", categoria: { nombre: "Libros Romance", id: "romance" }, precio: 279 },
 
-    //Libro Fantasias ----------------------------------------------------------------------------------------
     { id: "libroFantasia-01", titulo: "El Libro Salvaje", imagen: "./img/libro41.jpg", autor: "Juan Villoro", categoria: { nombre: "Libros de Fantasia", id: "fantasia" }, precio: 87 },
     { id: "libroFantasia-02", titulo: "Una corte de niebla y furia", imagen: "./img/libro42.jpg", autor: "Sarah J. Maas", categoria: { nombre: "Libros Fantasia", id: "fantasia" }, precio: 298 },
     { id: "libroFantasia-03", titulo: "La reina roja", imagen: "./img/libro43.jpg", autor: "Victoria Aveyard", categoria: { nombre: "Libros Fantasia", id: "fantasia" }, precio: 345 },
@@ -3257,7 +3254,6 @@ const LibrosBase = [
     { id: "libroFantasia-19", titulo: "American Gods", imagen: "./img/libro59.jpg", autor: "Neil Gaiman", categoria: { nombre: "Libros Fantasia", id: "fantasia" }, precio: 119 },
     { id: "libroFantasia-20", titulo: "El Señor De Los Anillo", imagen: "./img/libro60.jpg", autor: "J.R.R. Tolkien", categoria: { nombre: "Libros Fantasia", id: "fantasia" }, precio: 208 },
 
-    //Ciencia Ficcion ----------------------------------------------------------------------------------------------------
     { id: "libroCienciaFiccion-01", titulo: "Las Sombras De Los Dioses", imagen: "./img/libro61.jpg", autor: "John Gwynne", categoria: { nombre: "Libros de Ciencia Ficcion", id: "cienciaficcion" }, precioViejo: 348, precio: 295.8 },
     { id: "libroCienciaFiccion-02", titulo: "La cancion de aquiles", imagen: "./img/libro62.jpg", autor: "Madeline Miller", categoria: { nombre: "Libros Ciencia Ficcion", id: "cienciaficcion" }, precio: 202, precioViejo: 270 },
     { id: "libroCienciaFiccion-03", titulo: "Proyecto Hail Mary", imagen: "./img/libro63.jpg", autor: "Andy Weir", categoria: { nombre: "Libros Ciencia Ficcion", id: "cienciaficcion" }, precio: 424.15, precioViejo: 499 },
@@ -3279,7 +3275,6 @@ const LibrosBase = [
     { id: "libroCienciaFiccion-19", titulo: "2001: Una Odisea Espacial", imagen: "./img/libro79.jpg", autor: "Arthur C. Clarke", categoria: { nombre: "Libros Ciencia Ficcion", id: "cienciaficcion" }, precio: 239 },
     { id: "libroCienciaFiccion-20", titulo: "Ready Player One", imagen: "./img/libro80.jpg", autor: "Ernest Cline", categoria: { nombre: "Libros Ciencia Ficcion", id: "cienciaficcion" }, precio: 299 },
 
-    //Novelas ----------------------------------------------------------------------------------------------------
     { id: "libroNovelas-01", titulo: "La Sombra del Viento", imagen: "./img/libro81.jpg", autor: "Carlos Ruiz Zafón", categoria: { nombre: "Libros de Novelas", id: "novelas" }, precio: 378 },
     { id: "libroNovelas-02", titulo: "Pedro Páramo", imagen: "./img/libro82.jpg", autor: "Juan Rulfo", categoria: { nombre: "Libros Novelas", id: "novelas" }, precio: 123 },
     { id: "libroNovelas-03", titulo: "El Amor en los Tiempos del Cólera", imagen: "./img/libro83.jpg", autor: "Gabriel García Márquez", categoria: { nombre: "Libros Novelas", id: "novelas" }, precio: 442 },
@@ -3301,7 +3296,6 @@ const LibrosBase = [
     { id: "libroNovelas-19", titulo: "Los Detectives Salvajes", imagen: "./img/libro99.jpg", autor: "Roberto Bolaño", categoria: { nombre: "Libros Novelas", id: "novelas" }, precio: 329 },
     { id: "libroNovelas-20", titulo: "La Casa de los Espíritus", imagen: "./img/libro100.jpg", autor: "Isabel Allende", categoria: { nombre: "Libros Novelas", id: "novelas" }, precio: 279 },
 
-    //Aventura ----------------------------------------------------------------------------------------------------
     { id: "libroAventura-01", titulo: "La Isla del Tesoro", imagen: "./img/libro101.jpg", autor: "Robert Louis Stevenson", categoria: { nombre: "Libros de Aventura", id: "aventura" }, precio: 124 },
     { id: "libroAventura-02", titulo: "La Vuelta al Mundo en 80 Días", imagen: "./img/libro102.jpg", autor: "Julio Verne", categoria: { nombre: "Libros Aventura", id: "aventura" }, precio: 109 },
     { id: "libroAventura-03", titulo: "Las Aventuras de Tom Sawyer", imagen: "./img/libro103.jpg", autor: "Mark Twain", categoria: { nombre: "Libros Aventura", id: "aventura" }, precio: 139 },
@@ -3323,7 +3317,6 @@ const LibrosBase = [
     { id: "libroAventura-19", titulo: "La Quimera del Oro", imagen: "./img/libro119.jpg", autor: "Jack London", categoria: { nombre: "Libros Aventura", id: "aventura" }, precio: 420 },
     { id: "libroAventura-20", titulo: "Cinco Semanas en Globo", imagen: "./img/libro120.jpg", autor: "Julio Verne", categoria: { nombre: "Libros Aventura", id: "aventura" }, precio: 104 },
 
-    //Cocina ----------------------------------------------------------------------------------------------------
     { id: "libroCocina-01", titulo: "El Arte de la Cocina Francesa", imagen: "./img/libro121.jpg", autor: "Julia Child", categoria: { nombre: "Libros de Cocina", id: "cocina" }, precio: 749 },
     { id: "libroCocina-02", titulo: "1080 Recetas de Cocina", imagen: "./img/libro122.jpg", autor: "Simone Ortega", categoria: { nombre: "Libros Cocina", id: "cocina" }, precio: 173, precioViejo: 204 },
     { id: "libroCocina-03", titulo: "La Cuchara de Plata", imagen: "./img/libro123.jpg", autor: "Editorial Phaidon", categoria: { nombre: "Libros Cocina", id: "cocina" }, precio: 340 },
@@ -3345,7 +3338,6 @@ const LibrosBase = [
     { id: "libroCocina-19", titulo: "Ultimate Home Cooking", imagen: "./img/libro139.jpg", autor: "Gordon Ramsay", categoria: { nombre: "Libros Cocina", id: "cocina" }, precio: 969 },
     { id: "libroCocina-20", titulo: "Postres Saludables: Las recetas mas fit", imagen: "./img/libro140.jpg", autor: "Auxy Ordóñez", categoria: { nombre: "Libros Cocina", id: "cocina" }, precio: 279 },
 
-    //Cuentos ----------------------------------------------------------------------------------------------------
     { id: "libroCuentos-01", titulo: "Cuentos de Eva Luna", imagen: "./img/libro141.jpg", autor: "Isabel Allende", categoria: { nombre: "Libros de Cuentos", id: "cuentos" }, precio: 166 },
     { id: "libroCuentos-02", titulo: "Ficciones", imagen: "./img/libro142.jpg", autor: "Jorge Luis Borges", categoria: { nombre: "Libros Cuentos", id: "cuentos" }, precio: 169 },
     { id: "libroCuentos-03", titulo: "El Aleph", imagen: "./img/libro143.jpg", autor: "Jorge Luis Borges", categoria: { nombre: "Libros Cuentos", id: "cuentos" }, precio: 249 },
@@ -3594,8 +3586,15 @@ function renderizarEstadoCatalogo() {
     if (document.querySelector("#contenedor-productos")) {
         const params = new URLSearchParams(window.location.search);
         const categoriaUrl = params.get("categoria");
+        const consultaBusquedaUrl = params.get("q");
+
         if (categoriaUrl) {
             filtrarCatalogoPorCategoria(categoriaUrl);
+        } else if (consultaBusquedaUrl) {
+            cargarLibros(LibrosArray);
+            if (typeof window.aplicarFiltroEnCatalogo === "function") {
+                window.aplicarFiltroEnCatalogo(consultaBusquedaUrl, true);
+            }
         } else {
             cargarLibros(LibrosArray);
         }

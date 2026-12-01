@@ -53,7 +53,6 @@ function coincideTermino(candidato, query) {
     if (!c || !query) return false;
     if (c.includes(query) || query.includes(c)) return true;
 
-    // Soporta diferencias simples de plural/singular (ej. fantasia / fantasias)
     const cSingular = c.replace(/es$/, "").replace(/s$/, "");
     const qSingular = query.replace(/es$/, "").replace(/s$/, "");
     return cSingular.length >= 3 && qSingular.length >= 3 && cSingular.includes(qSingular);
@@ -78,6 +77,19 @@ function filtrarLibrosPorTexto(libros, texto) {
     });
 }
 
+function detectarCategoriaCoincidente(libros, texto) {
+    const query = normalizarTextoBuscador(texto);
+    if (!query) return "";
+
+    for (const libro of (libros || [])) {
+        const cat = obtenerCategoriaTextoLibro(libro).trim();
+        if (cat && coincideTermino(cat, query)) {
+            return cat;
+        }
+    }
+    return "";
+}
+
 async function aplicarFiltroEnCatalogo(texto, mostrarMensajeSiNoHay = true) {
     const query = normalizarTextoBuscador(texto);
     const contenedorCatalogo = document.getElementById("contenedor-productos");
@@ -85,6 +97,14 @@ async function aplicarFiltroEnCatalogo(texto, mostrarMensajeSiNoHay = true) {
 
     const libros = await cargarLibrosParaBuscador(true);
     const coincidencias = filtrarLibrosPorTexto(libros, texto);
+    const categoriaDetectada = detectarCategoriaCoincidente(libros, texto);
+
+    const tituloEl = document.getElementById("titulo-principal");
+    if (tituloEl) {
+        tituloEl.innerText = categoriaDetectada
+            ? `Categoría: ${categoriaDetectada}`
+            : `Resultados para "${texto}"`;
+    }
 
     const idsCoincidentes = new Set(
         coincidencias.map(l => normalizarTextoBuscador(l.id || l.Id || l.idLibro))
@@ -114,6 +134,13 @@ async function aplicarFiltroEnCatalogo(texto, mostrarMensajeSiNoHay = true) {
         if (coincide) visibles++;
     });
 
+    if (visibles > 0) {
+        const primeraVisible = tarjetas.find(t => t.style.display !== "none");
+        if (primeraVisible) {
+            primeraVisible.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+    }
+
     let msgVacio = document.getElementById("mensajeSinResultadosBuscador");
     if (visibles === 0 && mostrarMensajeSiNoHay) {
         if (!msgVacio) {
@@ -130,6 +157,8 @@ async function aplicarFiltroEnCatalogo(texto, mostrarMensajeSiNoHay = true) {
 
     return true;
 }
+
+window.aplicarFiltroEnCatalogo = aplicarFiltroEnCatalogo;
 
 function esperarYFiltrarCatalogo(texto) {
     const contenedorCatalogo = document.getElementById("contenedor-productos");
@@ -198,7 +227,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!texto) {
             cajaResultados.style.display = "none";
             cajaResultados.innerHTML = "";
-            if (window.location.pathname.endsWith("catalogo.html")) {
+            if (window.location.pathname.toLowerCase().includes("catalogo.html")) {
+                const tituloEl = document.getElementById("titulo-principal");
+                if (tituloEl) tituloEl.innerText = "Todos los libros";
                 const contenedorCatalogo = document.getElementById("contenedor-productos");
                 if (contenedorCatalogo) {
                     Array.from(contenedorCatalogo.children).forEach(el => {
@@ -213,12 +244,27 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const libros = await cargarLibrosParaBuscador();
         const matches = filtrarLibrosPorTexto(libros, texto);
+        const categoriaDetectada = detectarCategoriaCoincidente(libros, texto);
 
         if (matches.length === 0) {
             cajaResultados.innerHTML = `<div style="padding: 10px 14px; font-size: 0.9rem;">Sin resultados para "${texto}".</div>`;
             cajaResultados.style.display = "block";
             return;
         }
+
+        const enlaceCategoria = categoriaDetectada
+            ? `<a href="catalogo.html?categoria=${encodeURIComponent(categoriaDetectada)}" style="
+                display: block;
+                text-align: center;
+                padding: 8px 12px;
+                background: #e4edd0;
+                color: #1f3541;
+                font-weight: bold;
+                text-decoration: none;
+                border-bottom: 1px solid #c7d3b0;
+                font-size: 0.85rem;
+            ">Ir a la categoría: ${categoriaDetectada}</a>`
+            : "";
 
         const vistaPrevia = matches.slice(0, 8);
         const enlaceTodos = matches.length > 8
@@ -234,7 +280,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             ">Ver los ${matches.length} resultados en el catálogo</a>`
             : "";
 
-        cajaResultados.innerHTML = vistaPrevia.map(l => {
+        cajaResultados.innerHTML = enlaceCategoria + vistaPrevia.map(l => {
             const titulo = l.titulo || l.Titulo || "";
             const autor = l.autor || l.Autor || "";
             const precio = Number(l.precio || l.Precio || 0).toFixed(2);
@@ -242,7 +288,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const cat = obtenerCategoriaTextoLibro(l);
 
             return `
-                <a href="catalogo.html?q=${encodeURIComponent(texto)}" style="
+                <a href="catalogo.html?q=${encodeURIComponent(titulo)}" data-titulo="${titulo.replace(/"/g, "&quot;")}" class="item-resultado-buscador" style="
                     display: flex;
                     align-items: center;
                     gap: 10px;
@@ -261,6 +307,23 @@ document.addEventListener("DOMContentLoaded", async () => {
             `;
         }).join("") + enlaceTodos;
 
+        cajaResultados.querySelectorAll(".item-resultado-buscador").forEach(enlace => {
+            enlace.addEventListener("click", async (e) => {
+                const tituloElegido = enlace.dataset.titulo || "";
+                if (!tituloElegido) return;
+                buscadorInput.value = tituloElegido;
+                cajaResultados.style.display = "none";
+
+                if (window.location.pathname.toLowerCase().includes("catalogo.html")) {
+                    e.preventDefault();
+                    const nuevaUrl = new URL(window.location.href);
+                    nuevaUrl.searchParams.set("q", tituloElegido);
+                    window.history.replaceState({}, "", nuevaUrl.toString());
+                    await aplicarFiltroEnCatalogo(tituloElegido, true);
+                }
+            });
+        });
+
         cajaResultados.style.display = "block";
     });
 
@@ -271,10 +334,32 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         cajaResultados.style.display = "none";
 
-        if (window.location.pathname.endsWith("catalogo.html")) {
-            await aplicarFiltroEnCatalogo(texto, true);
+        const libros = await cargarLibrosParaBuscador();
+        const categoriaDetectada = detectarCategoriaCoincidente(libros, texto);
+        const matchesTituloAutor = (libros || []).filter(l => {
+            const q = normalizarTextoBuscador(texto);
+            return coincideTermino(l.titulo || l.Titulo || "", q) || coincideTermino(l.autor || l.Autor || "", q);
+        });
+
+        if (window.location.pathname.toLowerCase().includes("catalogo.html")) {
+            if (categoriaDetectada && matchesTituloAutor.length === 0 && typeof window.filtrarCatalogoPorCategoria === "function") {
+                const nuevaUrl = new URL(window.location.href);
+                nuevaUrl.searchParams.set("categoria", categoriaDetectada);
+                nuevaUrl.searchParams.delete("q");
+                window.history.replaceState({}, "", nuevaUrl.toString());
+                window.filtrarCatalogoPorCategoria(categoriaDetectada);
+            } else {
+                const nuevaUrl = new URL(window.location.href);
+                nuevaUrl.searchParams.set("q", texto);
+                window.history.replaceState({}, "", nuevaUrl.toString());
+                await aplicarFiltroEnCatalogo(texto, true);
+            }
         } else {
-            window.location.href = `catalogo.html?q=${encodeURIComponent(texto)}`;
+            if (categoriaDetectada && matchesTituloAutor.length === 0) {
+                window.location.href = `catalogo.html?categoria=${encodeURIComponent(categoriaDetectada)}`;
+            } else {
+                window.location.href = `catalogo.html?q=${encodeURIComponent(texto)}`;
+            }
         }
     });
 
