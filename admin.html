@@ -347,31 +347,41 @@
             gap: 10px;
         }
 
-        /* CAMBIOS EXCLUSIVOS PARA MÓVIL (<= 768px) */
+        /* MÓVIL (<= 768px): TODO UNO DEBAJO DEL OTRO, OCUPANDO EL ANCHO COMPLETO */
         @media (max-width: 768px) {
+            html,
             body {
-                overflow-x: hidden;
+                max-width: 100vw !important;
+                overflow-x: hidden !important;
             }
 
-            .contenedor-admin {
-                display: flex;
-                flex-direction: column;
-                gap: 14px;
-                margin: 12px auto;
-                padding: 0 12px 32px;
-                width: 100%;
+            main.contenedor-admin {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 14px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                margin: 12px auto !important;
+                padding: 0 12px 32px !important;
             }
 
             .cabecera-admin {
-                order: 1;
-                flex-direction: column;
-                align-items: stretch;
-                padding: 14px 16px;
-                gap: 10px;
+                order: 1 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 14px 16px !important;
+                gap: 10px !important;
             }
 
             .cabecera-admin h2 {
-                font-size: 1.25rem;
+                width: 100% !important;
+                font-size: 1.25rem !important;
+                overflow-wrap: anywhere !important;
             }
 
             .btn-mi-perfil-admin {
@@ -379,57 +389,60 @@
             }
 
             .acciones-cabecera {
-                display: flex;
-                flex-direction: column;
-                width: 100%;
-                gap: 8px;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                gap: 8px !important;
             }
 
             .acciones-cabecera .btn-admin {
-                width: 100%;
+                width: 100% !important;
             }
 
             .barra-secciones-admin {
-                order: 2;
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-                margin-top: 0;
-                width: 100%;
+                order: 2 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 8px !important;
+                margin-top: 0 !important;
             }
 
             .barra-secciones-admin .btn-seccion-admin {
-                width: 100%;
-                text-align: center;
+                width: 100% !important;
+                min-width: 0 !important;
+                text-align: center !important;
             }
 
-            #seccionGestionAdmin {
-                order: 3;
-                display: flex;
-                flex-direction: column;
-                gap: 14px;
-                width: 100%;
-            }
-
+            #seccionGestionAdmin,
             #seccionDisenoAdmin {
-                order: 3;
-                flex-direction: column;
-                gap: 14px;
-                width: 100%;
+                order: 3 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 14px !important;
             }
 
             .barra-subsecciones {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-                margin-top: 0;
-                padding: 10px;
-                width: 100%;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 8px !important;
+                margin-top: 0 !important;
+                padding: 10px !important;
             }
 
             .barra-subsecciones .btn-seccion-admin.pequena {
-                width: 100%;
-                text-align: center;
+                width: 100% !important;
+                min-width: 0 !important;
+                text-align: center !important;
             }
 
             #subseccionInicioAdmin,
@@ -438,24 +451,35 @@
             #subseccionCatalogoAdmin,
             #subseccionPedidosMensajesAdmin,
             #subseccionContactoAdmin {
-                width: 100%;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 14px !important;
             }
 
             .tarjeta-admin,
             .caja-banner-actual {
-                width: 100%;
-                padding: 16px 14px;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 16px 14px !important;
                 margin-top: 0 !important;
             }
 
             .grid-formulario,
             .grid-dos-columnas,
             .grid-tres-columnas {
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-                margin-top: 12px;
-                width: 100%;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 12px !important;
+                margin-top: 12px !important;
             }
 
             .grupo-campo,
@@ -463,42 +487,63 @@
             input[type="number"],
             input[type="file"],
             select {
-                width: 100%;
-                max-width: 100%;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
             }
 
             .barra-guardar {
-                flex-direction: column;
-                width: 100%;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                gap: 8px !important;
             }
 
             .barra-guardar .btn-admin {
-                width: 100%;
+                width: 100% !important;
             }
 
             .item-libro {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 10px !important;
+            }
+
+            .item-libro > div:first-child {
+                min-width: 0 !important;
+                overflow-wrap: anywhere !important;
             }
 
             .acciones-libro {
-                flex-direction: column;
-                width: 100%;
-                min-width: 0;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 6px !important;
             }
 
             .barra-filtros {
-                flex-direction: column;
-                gap: 8px;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                gap: 8px !important;
             }
 
             .barra-filtros input,
             .barra-filtros select,
             .barra-filtros button,
             .barra-filtros input[id^="inputRespuesta-"] {
-                width: 100%;
-                flex: none;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                flex: none !important;
             }
         }
     </style>
